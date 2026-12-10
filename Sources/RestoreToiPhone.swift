@@ -31,6 +31,7 @@ private struct RestoreView: View {
     @State private var showsLogin = false
     @State private var showsQueue = false
     @State private var confirmsSignOut = false
+    @State private var hiddenPackageURL: URL?
     @FocusState private var addressFocused: Bool
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -60,7 +61,9 @@ private struct RestoreView: View {
                     if !model.queue.isEmpty { installQueueButton }
                 }
                 sourcePanel
-                if let package = model.package { packagePanel(package) }
+                if let package = model.package, package.url != hiddenPackageURL {
+                    packagePanel(package)
+                }
                 if let stage = model.stage {
                     HStack(spacing: 10) {
                         ProgressView().controlSize(.small)
@@ -71,7 +74,6 @@ private struct RestoreView: View {
                     .background(cardFill, in: RoundedRectangle(cornerRadius: 10))
                     .accessibilityElement(children: .combine)
                 }
-                if let notice = model.notice { status(notice) }
             }
             .padding(.horizontal, 34)
             .padding(.vertical, 24)
@@ -83,6 +85,15 @@ private struct RestoreView: View {
                                    center: .topTrailing, startRadius: 2, endRadius: 455)
                 }
             }
+            .overlay(alignment: .bottomTrailing) {
+                if let notice = model.notice {
+                    noticeBanner(notice)
+                        .padding(.trailing, 24)
+                        .padding(.bottom, 20)
+                        .transition(.opacity)
+                }
+            }
+            .animation(reduceMotion ? nil : .easeInOut(duration: 0.18), value: model.notice?.id)
         }
         .tint(accent)
         .sheet(isPresented: $showsLogin, onDismiss: model.closeSignIn) {
@@ -260,7 +271,7 @@ private struct RestoreView: View {
     }
 
     private var installQueueButton: some View {
-        let active = model.queue.count { $0.state.isActive }
+        let waiting = model.queue.contains { $0.state == .waitingForPhone }
         let failed = model.queue.count {
             if case .failed = $0.state { return true }
             return false
@@ -269,8 +280,10 @@ private struct RestoreView: View {
             showsQueue.toggle()
         } label: {
             HStack(spacing: 7) {
-                if active > 0 {
+                if model.isQueueActive {
                     ProgressView().controlSize(.small)
+                } else if waiting {
+                    Image(systemName: "hourglass")
                 } else {
                     Image(systemName: failed == 0 ? "checkmark.circle" : "exclamationmark.circle")
                 }
@@ -312,7 +325,8 @@ private struct RestoreView: View {
             CatalogArtwork(app: job.app, size: 31)
             VStack(alignment: .leading, spacing: 3) {
                 Text(job.package?.name ?? job.app.name).fontWeight(.semibold)
-                Text("\(job.phone.title) · \(job.state.label)").foregroundStyle(.secondary)
+                Text(job.phone.map { "\($0.title) · \(job.state.label)" } ?? job.state.label)
+                    .foregroundStyle(.secondary)
                 if case .failed(let reason) = job.state {
                     Text(reason).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
@@ -320,7 +334,7 @@ private struct RestoreView: View {
             .font(.system(size: 12))
             Spacer(minLength: 4)
             switch job.state {
-            case .queued:
+            case .queued, .waitingForPhone:
                 Button("Убрать") { model.removeQueued(job) }
                     .help("Убрать заявку из очереди")
             case .failed:
@@ -395,10 +409,11 @@ private struct RestoreView: View {
                 Button("Скачать IPA", systemImage: "arrow.down") { Task { await model.download() } }
                     .buttonStyle(PrimaryActionStyle(accent: accent))
                     .disabled(!model.canDownload)
-                if let id = model.appID, let phone = model.selectedPhone, model.account != nil {
+                if let id = model.appID, model.account != nil {
                     let app = Catalog.apps.first { $0.id == id } ?? CatalogApp(id: id, name: "App Store ID \(id)")
                     Button("Скачать и установить", systemImage: "iphone") { model.enqueue(app) }
-                        .help("Добавить установку на \(phone.title) в очередь")
+                        .help(model.selectedPhone.map { "Добавить установку на \($0.title) в очередь" }
+                              ?? "Скачать IPA сейчас и установить после выбора iPhone")
                         .disabled(isBusy || model.queueItem(for: app)?.state.isActive == true
                                   || model.queueItem(for: app)?.state == .installed)
                 }
@@ -652,28 +667,12 @@ private struct RestoreView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             catalogAvailability(app, status: availability, allowsCheck: !nested)
-            Button {
-                if phone != nil {
-                    model.enqueue(app)
-                } else {
-                    Task { await model.download(app) }
-                }
-            } label: {
-                if phone != nil {
-                    Label("Установить", systemImage: "iphone")
-                } else {
-                    Image(systemName: "arrow.down.to.line")
-                        .font(.system(size: 13, weight: .semibold))
-                        .frame(width: 27)
-                }
-            }
+            Button(phone == nil ? "В очередь" : "Установить", systemImage: "iphone") { model.enqueue(app) }
             .buttonStyle(.bordered)
             .controlSize(.small)
-            .help(phone.map { "Скачать IPA и установить на \($0.title)" } ?? "Скачать оригинальный IPA")
-            .accessibilityLabel(phone == nil ? "Скачать IPA для \(app.name)" : "Добавить \(app.name) в очередь установки")
-            .disabled(model.account == nil || isBusy || job?.state.isActive == true
-                      || job?.state == .installed
-                      || (phone == nil && (availability == .checking || model.isQueueActive)))
+            .help(phone.map { "Скачать IPA и установить на \($0.title)" } ?? "Скачать IPA сейчас и установить после выбора iPhone")
+            .accessibilityLabel("Добавить \(app.name) в очередь установки")
+            .disabled(model.account == nil || isBusy || job?.state.isActive == true || job?.state == .installed)
         }
         .padding(.horizontal, 4)
         .padding(.vertical, nested ? 6 : 9)
@@ -757,12 +756,13 @@ private struct RestoreView: View {
             }
             .buttonStyle(PrimaryActionStyle(accent: accent))
             .disabled(!model.canInstall)
+            dismissButton("Скрыть карточку IPA") { hiddenPackageURL = package.url }
         }
         .padding(17)
         .modifier(Surface(fill: cardFill, border: separator, radius: 14))
     }
 
-    @ViewBuilder private func status(_ notice: RestoreModel.Notice) -> some View {
+    private func noticeBanner(_ notice: RestoreModel.Notice) -> some View {
         let icon = switch notice.kind {
         case .information: "info.circle.fill"
         case .success: "checkmark.circle.fill"
@@ -773,17 +773,45 @@ private struct RestoreView: View {
         case .success: Color.green
         case .error: Color.orange
         }
-        Label {
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        return HStack(alignment: .top, spacing: 10) {
+            Image(systemName: icon)
+                .font(.system(size: 14))
+                .foregroundStyle(color)
+                .accessibilityHidden(true)
             Text(notice.text)
+                .font(.system(size: 12))
                 .foregroundStyle(.primary)
                 .fixedSize(horizontal: false, vertical: true)
-        } icon: {
-            Image(systemName: icon).foregroundStyle(color)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .textSelection(.enabled)
+            dismissButton("Закрыть уведомление") { model.dismissNotice(notice.id) }
         }
-        .font(.system(size: 12))
-        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
-        .background(color.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
+        .frame(maxWidth: 378)
+        .background(color.opacity(0.10), in: shape)
+        .background(.regularMaterial, in: shape)
+        .overlay { shape.strokeBorder(separator).allowsHitTesting(false) }
+        .shadow(color: .black.opacity(0.16), radius: 12, y: 4)
+        .task(id: notice.id) {
+            guard notice.kind == .success else { return }
+            do { try await Task.sleep(for: .seconds(6)) }
+            catch { return }
+            model.dismissNotice(notice.id)
+        }
+    }
+
+    private func dismissButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: "xmark.circle.fill")
+                .font(.system(size: 14))
+                .foregroundStyle(.secondary)
+                .frame(width: 22, height: 22)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.borderless)
+        .help(title)
+        .accessibilityLabel(title)
     }
 }
 

@@ -9,7 +9,8 @@ final class RestoreModel: ObservableObject {
         case verify = "Проверяю установку"
     }
 
-    struct Notice {
+    struct Notice: Identifiable {
+        let id = UUID()
         let text: String
         let kind: Kind
 
@@ -36,7 +37,9 @@ final class RestoreModel: ObservableObject {
     @Published private(set) var catalogScan = CatalogScan.idle
     @Published private(set) var checkingGroupID: String?
     @Published var catalogFilter = CatalogFilter.all
-    @Published var selectedPhoneID: String?
+    @Published var selectedPhoneID: String? {
+        didSet { startInstallQueue() }
+    }
     @Published var query = ""
     @Published var input = "" {
         didSet {
@@ -57,7 +60,7 @@ final class RestoreModel: ObservableObject {
     var appID: Int64? { AppTools.storeID(input) }
     var canDownload: Bool { account != nil && appID != nil && stage == nil && !isManagingAccount && !isQueueActive }
     var canInstall: Bool { account != nil && package != nil && selectedPhone != nil && stage == nil && !isManagingAccount && !isQueueActive }
-    var isQueueActive: Bool { queue.contains { $0.state.isActive } }
+    var isQueueActive: Bool { queue.contains { $0.state.isActive && $0.state != .waitingForPhone } }
     var isScanningCatalog: Bool {
         if case .running = catalogScan { return true }
         return false
@@ -123,6 +126,7 @@ final class RestoreModel: ObservableObject {
             if !available.contains(where: { $0.id == selectedPhoneID }) {
                 selectedPhoneID = available.count == 1 ? available.first?.id : nil
             }
+            startInstallQueue()
         } catch {
             if !phones.isEmpty { phones = [] }
             if selectedPhoneID != nil { selectedPhoneID = nil }
@@ -158,6 +162,7 @@ final class RestoreModel: ObservableObject {
 
     func closeSignIn() {
         isManagingAccount = false
+        startInstallQueue()
     }
 
     func signOut() async {
@@ -269,15 +274,14 @@ final class RestoreModel: ObservableObject {
         }
     }
 
-    func download(_ selectedApp: CatalogApp? = nil) async {
-        if let selectedApp {
-            guard account != nil, stage == nil else { return }
-            input = String(selectedApp.id)
-        }
+    func download() async {
         guard let id = appID, canDownload else { return }
-        let app = selectedApp ?? Catalog.apps.first { $0.id == id }
+        let app = Catalog.apps.first { $0.id == id }
         stage = .download
-        defer { stage = nil }
+        defer {
+            stage = nil
+            startInstallQueue()
+        }
         notice = nil
         do {
             try await ensureAccount()
@@ -294,7 +298,10 @@ final class RestoreModel: ObservableObject {
     func install() async {
         guard let package, let phone = selectedPhone, canInstall else { return }
         stage = .install
-        defer { stage = nil }
+        defer {
+            stage = nil
+            startInstallQueue()
+        }
         notice = nil
         do {
             try await ensureAccount()
@@ -307,18 +314,22 @@ final class RestoreModel: ObservableObject {
     }
 
     func enqueue(_ app: CatalogApp) {
-        guard let phone = selectedPhone, account != nil, stage == nil, !isManagingAccount,
+        guard account != nil, stage == nil, !isManagingAccount,
               queueItem(for: app)?.state.isActive != true else { return }
         if let prior = queueItem(for: app) {
             retry(prior)
             return
         }
-        queue.append(InstallJob(app: app, phone: phone))
+        let cached = package?.storeID == app.id && packageAccount == account ? package : nil
+        queue.append(InstallJob(app: app, phone: selectedPhone, package: cached))
         startInstallQueue()
     }
 
     func queueItem(for app: CatalogApp) -> InstallJob? {
-        queue.last { $0.app.id == app.id && $0.phone.id == selectedPhoneID }
+        queue.last {
+            $0.app.id == app.id && ($0.phone == nil || $0.phone?.id == selectedPhoneID
+                                  || (selectedPhoneID == nil && $0.state.isActive))
+        }
     }
 
     func retry(_ job: InstallJob) {
@@ -330,7 +341,7 @@ final class RestoreModel: ObservableObject {
     }
 
     func removeQueued(_ job: InstallJob) {
-        queue.removeAll { $0.id == job.id && $0.state == .queued }
+        queue.removeAll { $0.id == job.id && ($0.state == .queued || $0.state == .waitingForPhone) }
     }
 
     func clearFinishedJobs() {
@@ -338,30 +349,44 @@ final class RestoreModel: ObservableObject {
     }
 
     private func startInstallQueue() {
-        guard installTask == nil else { return }
+        guard account != nil, stage == nil, !isManagingAccount else { return }
+        for index in queue.indices where queue[index].state == .waitingForPhone {
+            if let phone = connectedPhone(for: queue[index]) {
+                queue[index].phone = phone
+                queue[index].state = .queued
+            }
+        }
+        guard installTask == nil, queue.contains(where: { $0.state == .queued }) else { return }
         installTask = Task { await processInstallQueue() }
+    }
+
+    private func connectedPhone(for job: InstallJob) -> Phone? {
+        guard let phone = job.phone else { return selectedPhone }
+        return phones.first { $0.id == phone.id }
     }
 
     private func processInstallQueue() async {
         defer { installTask = nil }
         while let job = queue.first(where: { $0.state == .queued }) {
             do {
-                updateJob(job.id, state: job.package == nil ? .downloading : .installing)
                 try await ensureAccount()
-                guard phones.contains(where: { $0.id == job.phone.id }) else {
-                    throw RestoreError("Подключи \(job.phone.title) и повтори установку.")
-                }
+                guard queue.contains(where: { $0.id == job.id }) else { continue }
                 let revision = accountRevision
                 let downloaded: IPA
                 if let cached = job.package, FileManager.default.fileExists(atPath: cached.url.path) {
                     downloaded = cached
                 } else {
+                    updateJob(job.id, state: .downloading)
                     downloaded = try await AppTools.download(id: job.app.id, app: job.app)
                 }
                 guard revision == accountRevision else { return }
                 availability[job.app.id] = .available
-                updateJob(job.id, state: .installing, package: downloaded)
-                _ = try await installVerified(downloaded, on: job.phone)
+                guard let phone = connectedPhone(for: job) else {
+                    updateJob(job.id, state: .waitingForPhone, package: downloaded)
+                    continue
+                }
+                updateJob(job.id, state: .installing, package: downloaded, phone: phone)
+                _ = try await installVerified(downloaded, on: phone)
                 updateJob(job.id, state: .installed)
             } catch {
                 if queue.contains(where: { $0.id == job.id }) {
@@ -373,9 +398,10 @@ final class RestoreModel: ObservableObject {
         }
     }
 
-    private func updateJob(_ id: UUID, state: InstallJob.State, package: IPA? = nil) {
+    private func updateJob(_ id: UUID, state: InstallJob.State, package: IPA? = nil, phone: Phone? = nil) {
         guard let index = queue.firstIndex(where: { $0.id == id }) else { return }
         if let package { queue[index].package = package }
+        if let phone { queue[index].phone = phone }
         queue[index].state = state
     }
 
@@ -400,6 +426,10 @@ final class RestoreModel: ObservableObject {
     func revealPackage() {
         guard let package else { return }
         NSWorkspace.shared.activateFileViewerSelecting([package.url])
+    }
+
+    func dismissNotice(_ id: UUID) {
+        if notice?.id == id { notice = nil }
     }
 
     private func ensureAccount() async throws {
