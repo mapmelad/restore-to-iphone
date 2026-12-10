@@ -605,15 +605,12 @@ private struct RestoreView: View {
                 if let name = app.homeScreenName ?? (title != nil && title != app.name ? app.name : nil) {
                     Text(name).font(.system(size: 11)).foregroundStyle(.secondary)
                 }
-                HStack(spacing: 8) {
-                    if let release = app.release {
-                        Label(release.label, systemImage: "calendar")
-                            .font(.system(size: 11))
-                            .foregroundStyle(.secondary)
-                            .help("Дата выхода в App Store · \(release.source.host() ?? release.source.absoluteString)")
-                            .accessibilityLabel("Вышло \(release.label)")
-                    }
-                    availabilityLabel(availability)
+                if let release = app.release {
+                    Label(release.label, systemImage: "calendar")
+                        .font(.system(size: 11))
+                        .foregroundStyle(.secondary)
+                        .help("Дата выхода в App Store · \(release.source.host() ?? release.source.absoluteString)")
+                        .accessibilityLabel("Вышло \(release.label)")
                 }
                 if let job {
                     Text(job.state.label)
@@ -624,17 +621,7 @@ private struct RestoreView: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            if model.catalogFilter == .all {
-                Button("Проверить", systemImage: "checkmark.shield") {
-                    Task { await model.check(app, retry: true) }
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
-                .fixedSize()
-                .help(model.account == nil ? "Войди в аккаунт Apple, чтобы проверить выпуск" : "Проверить, выдаёт ли Apple этот выпуск твоему аккаунту")
-                .accessibilityLabel("Проверить доступность \(app.name)")
-                .disabled(availability == .checking || model.account == nil || model.isScanningCatalog || model.isQueueActive || isBusy)
-            }
+            catalogAvailability(app, status: availability)
             Button {
                 if phone != nil {
                     model.enqueue(app)
@@ -662,7 +649,33 @@ private struct RestoreView: View {
         .padding(.vertical, nested ? 6 : 9)
     }
 
-    @ViewBuilder private func availabilityLabel(_ availability: CatalogAvailability?) -> some View {
+    private func catalogAvailability(_ app: CatalogApp, status: CatalogAvailability?) -> some View {
+        HStack(spacing: 5) {
+            if let status {
+                availabilityLabel(status)
+            }
+            if status == nil || status == .unknown {
+                Button {
+                    Task { await model.check(app, retry: true) }
+                } label: {
+                    if status == .unknown {
+                        Image(systemName: "arrow.clockwise")
+                    } else {
+                        Label("Проверить", systemImage: "checkmark.shield")
+                    }
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+                .help(model.account == nil ? "Войди в аккаунт Apple, чтобы проверить выпуск" : "Проверить, выдаёт ли Apple этот выпуск твоему аккаунту")
+                .accessibilityLabel(status == .unknown ? "Повторить проверку \(app.name)" : "Проверить доступность \(app.name)")
+                .disabled(model.account == nil || model.isScanningCatalog || model.isQueueActive || isBusy)
+            }
+        }
+        .fixedSize(horizontal: true, vertical: false)
+        .frame(minWidth: 94, alignment: .trailing)
+    }
+
+    @ViewBuilder private func availabilityLabel(_ availability: CatalogAvailability) -> some View {
         switch availability {
         case .available: Label("Доступно", systemImage: "checkmark.circle.fill")
             .foregroundStyle(colorScheme == .dark ? Color.green : Color(red: 0.09, green: 0.44, blue: 0.24))
@@ -675,10 +688,13 @@ private struct RestoreView: View {
             }
             .font(.system(size: 11))
             .foregroundStyle(.secondary)
-        case .noLicense: Text("Нет лицензии").font(.system(size: 11)).foregroundStyle(.secondary)
+        case .noLicense:
+            Text("Нет в покупках")
+                .font(.system(size: 11))
+                .foregroundStyle(.secondary)
+                .help("Apple не подтвердила покупку или прошлую загрузку этого выпуска для текущего аккаунта")
         case .unavailable: Text("Недоступно").font(.system(size: 11)).foregroundStyle(.secondary)
         case .unknown: Text("Не удалось проверить").font(.system(size: 11)).foregroundStyle(.secondary)
-        case nil: Text("Не проверено").font(.system(size: 11)).foregroundStyle(.secondary)
         }
     }
 
