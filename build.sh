@@ -69,3 +69,24 @@ codesign --force --timestamp=none --sign - "$app/Contents/MacOS/ipatool"
 codesign --force --timestamp=none --sign - "$app"
 codesign --verify --deep --strict "$app"
 printf 'Built %s\n' "$app"
+
+version="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")"
+if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    printf 'Invalid app version: %s\n' "$version" >&2
+    exit 1
+fi
+
+stage="$(mktemp -d "$build/dmg.XXXXXX")"
+trap 'rm -rf -- "$stage"' EXIT
+mkdir "$stage/content"
+ditto "$app" "$stage/content/RestoreToiPhone.app"
+ln -s /Applications "$stage/content/Applications"
+cp "$root/README.md" "$stage/content/"
+if [[ -f "$root/LICENSE" ]]; then cp "$root/LICENSE" "$stage/content/"; fi
+
+dmg="$build/RestoreToiPhone-$version-macOS.dmg"
+hdiutil create -quiet -fs HFS+ -format UDZO -volname RestoreToiPhone \
+    -srcfolder "$stage/content" "$stage/package.dmg"
+hdiutil verify -quiet "$stage/package.dmg"
+mv -f "$stage/package.dmg" "$dmg"
+printf 'Built %s\n' "$dmg"

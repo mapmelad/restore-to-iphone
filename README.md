@@ -21,6 +21,8 @@ open Build/RestoreToiPhone.app
 
 Сборка скачивает фиксированные версии [ipatool](https://github.com/majd/ipatool) и [go-ios](https://github.com/danielpaulus/go-ios) из их GitHub Releases и сверяет SHA-256. Готовый пакет подписывается локально ad hoc. Для распространения с обычным запуском через Gatekeeper требуется подпись Developer ID и нотариализация.
 
+Сборка также создаёт `Build/RestoreToiPhone-<версия>-macOS.dmg`. Открой образ и перетащи приложение в `Applications`. GitHub Actions сохраняет DMG как артефакт сборки. Тег `v<версия>`, совпадающий с версией в `Info.plist`, создаёт черновик релиза с образом.
+
 ## Как пользоваться
 
 1. Нажми «Войти…» и введи данные аккаунта Apple, с которого раньше скачивал приложение. Поле для кода подтверждения появится, если Apple его запросит.
