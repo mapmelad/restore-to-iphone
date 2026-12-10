@@ -1,0 +1,22 @@
+name: Build macOS app
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Build universal binary
+        run: bash build.sh
+      - name: Check signature and architectures
+        run: |
+          app=Build/RestoreToiPhone.app
+          codesign --verify --deep --strict "$app"
+          for executable in RestoreToiPhone ipatool ios; do
+            lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/$executable"
+          done

@@ -1,0 +1,3221 @@
+[
+  {
+    "title": "ВКонтакте",
+    "category": "social",
+    "aliases": [
+      "ВК",
+      "VK",
+      "VKontakte"
+    ],
+    "apps": [
+      {
+        "id": 564177498,
+        "name": "ВКонтакте",
+        "aliases": [
+          "ВК",
+          "VK",
+          "VKontakte"
+        ],
+        "artworkID": -564177498
+      },
+      {
+        "id": 6812868768,
+        "name": "Вкусняшка: гуляем вместе",
+        "aliases": [
+          "Вкусняшка"
+        ],
+        "artworkID": -564177498
+      }
+    ],
+    "artworkID": -564177498
+  },
+  {
+    "title": "MAX",
+    "category": "social",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 6739530834,
+        "name": "MAX",
+        "bundleID": "ru.oneme.app",
+        "recoveryVersionID": "886435506",
+        "aliases": [
+          "Макс",
+          "МАХ",
+          "Мессенджер MAX"
+        ]
+      }
+    ],
+    "artworkID": -6739530834
+  },
+  {
+    "title": "Сбер",
+    "category": "banks",
+    "aliases": [
+      "Сбербанк",
+      "Sberbank"
+    ],
+    "apps": [
+      {
+        "id": 492224193,
+        "name": "СберБанк Онлайн",
+        "artworkID": -492224193
+      },
+      {
+        "id": 1631810724,
+        "name": "СБОЛ",
+        "aliases": [
+          "SBOL"
+        ],
+        "artworkID": -492224193
+      },
+      {
+        "id": 6473541769,
+        "name": "Учёт Онлайн",
+        "artworkID": -492224193
+      },
+      {
+        "id": 6478108541,
+        "name": "Умный Онлайн",
+        "artworkID": -492224193
+      },
+      {
+        "id": 6499320220,
+        "name": "Budget Online in Your Pocket",
+        "aliases": [
+          "Бюджет Онлайн"
+        ],
+        "artworkID": -492224193
+      },
+      {
+        "id": 6636482626,
+        "name": "Бюджет Онлайн",
+        "artworkID": -492224193
+      },
+      {
+        "id": 6742457200,
+        "name": "Активы Онлайн",
+        "artworkID": -492224193
+      },
+      {
+        "id": 6749261529,
+        "name": "Финансы Онлайн",
+        "artworkID": -492224193
+      },
+      {
+        "id": 6769745089,
+        "name": "Семейный Онлайн",
+        "artworkID": -492224193
+      }
+    ],
+    "artworkID": -492224193
+  },
+  {
+    "title": "Авито",
+    "category": "marketplace",
+    "aliases": [
+      "Avito"
+    ],
+    "apps": [
+      {
+        "id": 417281773,
+        "name": "Авито: объявления",
+        "bundleID": "ru.avito.app",
+        "recoveryVersionID": "874939077"
+      },
+      {
+        "id": 1467701468,
+        "name": "Аукцион Au.ru",
+        "aliases": [
+          "Ау"
+        ]
+      },
+      {
+        "id": 6786287240,
+        "name": "Anero",
+        "bundleID": "online.anero.app",
+        "aliases": [
+          "Anero: ваш онлайн-помощник",
+          "Анеро"
+        ]
+      },
+      {
+        "id": 6769063290,
+        "name": "PatrolKit",
+        "artworkID": 1467701468
+      }
+    ],
+    "artworkID": -417281773
+  },
+  {
+    "title": "Почта Mail",
+    "category": "other",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 511310430,
+        "name": "Почта Mail",
+        "artworkID": -511310430
+      }
+    ],
+    "artworkID": -511310430
+  },
+  {
+    "title": "Т-Банк",
+    "category": "banks",
+    "aliases": [
+      "Тбанк",
+      "Тинькофф",
+      "Tinkoff",
+      "T-Bank"
+    ],
+    "apps": [
+      {
+        "id": 455652438,
+        "name": "Тинькофф",
+        "artworkID": -455652438
+      },
+      {
+        "id": 6451046063,
+        "name": "DocStorage",
+        "artworkID": -455652438
+      },
+      {
+        "id": 6475807912,
+        "name": "Т-Помощь"
+      },
+      {
+        "id": 6476151601,
+        "name": "Т-Старт",
+        "artworkID": 6475807912
+      },
+      {
+        "id": 6743628763,
+        "name": "Freelance Case",
+        "homeScreenName": "T Case",
+        "aliases": [
+          "T-Case",
+          "Т-Кейс"
+        ],
+        "artworkID": 6475807912
+      },
+      {
+        "id": 6747030510,
+        "name": "Flavor InVault",
+        "artworkID": 6475807912
+      },
+      {
+        "id": 6748913132,
+        "name": "EasyCatch Sounder",
+        "homeScreenName": "TCatch",
+        "aliases": [
+          "T-Catch",
+          "Т-Кэтч"
+        ],
+        "artworkID": 6475807912
+      },
+      {
+        "id": 6751124587,
+        "name": "VibroGym App",
+        "artworkID": 6475807912
+      },
+      {
+        "id": 6751416092,
+        "name": "U Wheels",
+        "artworkID": -455652438
+      },
+      {
+        "id": 6751548294,
+        "name": "Clanstrix",
+        "artworkID": 6475807912
+      },
+      {
+        "id": 6753805477,
+        "name": "The Birds Voices",
+        "homeScreenName": "TBirds",
+        "artworkID": 6475807912
+      },
+      {
+        "id": 6755148640,
+        "name": "Craft Angle",
+        "aliases": [
+          "Crafts"
+        ],
+        "artworkID": -455652438
+      },
+      {
+        "id": 6755186305,
+        "name": "GlossFlow",
+        "artworkID": -455652438
+      },
+      {
+        "id": 6760469916,
+        "name": "Drive Transit",
+        "aliases": [
+          "Drive Transit App"
+        ],
+        "artworkID": 6475807912
+      },
+      {
+        "id": 6774629936,
+        "name": "Toastmas",
+        "artworkID": 6475807912
+      },
+      {
+        "id": 6778332772,
+        "name": "Air Pilot Log",
+        "artworkID": 6475807912
+      },
+      {
+        "id": 6785551921,
+        "name": "K8CHEN PRO",
+        "aliases": [
+          "8PRO",
+          "8 PRO"
+        ],
+        "artworkID": 6475807912
+      },
+      {
+        "id": 6756064549,
+        "name": "Craftersy",
+        "aliases": [
+          "CraftT"
+        ],
+        "artworkID": 6475807912
+      },
+      {
+        "id": 6755181069,
+        "name": "Spotluma",
+        "artworkID": 6475807912
+      }
+    ],
+    "artworkID": 6475807912
+  },
+  {
+    "title": "VK Видео",
+    "category": "other",
+    "aliases": [
+      "ВК Видео",
+      "ВКВидео",
+      "VK Video",
+      "VKVideo"
+    ],
+    "apps": [
+      {
+        "id": 6447614666,
+        "name": "VK Видео",
+        "artworkID": -6447614666
+      }
+    ],
+    "artworkID": -6447614666
+  },
+  {
+    "title": "VK Музыка",
+    "category": "other",
+    "aliases": [
+      "ВК Музыка",
+      "VK Music"
+    ],
+    "apps": [
+      {
+        "id": 1054372220,
+        "name": "VK Музыка",
+        "artworkID": -1054372220
+      },
+      {
+        "id": 6805045741,
+        "name": "Аудиотропа",
+        "artworkID": -1054372220
+      }
+    ],
+    "artworkID": -1054372220
+  },
+  {
+    "title": "Облако Mail",
+    "category": "other",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 696551382,
+        "name": "Облако Mail",
+        "artworkID": -696551382
+      }
+    ],
+    "artworkID": -696551382
+  },
+  {
+    "title": "Одноклассники",
+    "category": "social",
+    "aliases": [
+      "ОК",
+      "OK.ru"
+    ],
+    "apps": [
+      {
+        "id": 398465290,
+        "name": "Одноклассники",
+        "artworkID": -398465290
+      }
+    ],
+    "artworkID": -398465290
+  },
+  {
+    "title": "Альфа-Банк",
+    "category": "banks",
+    "aliases": [
+      "Альфа",
+      "Альфабанк",
+      "Alfa Bank",
+      "AlfaBank"
+    ],
+    "apps": [
+      {
+        "id": 353127685,
+        "name": "Альфа-Банк",
+        "artworkID": -353127685
+      },
+      {
+        "id": 6739035108,
+        "name": "Поровну",
+        "aliases": [
+          "Делим вместе"
+        ],
+        "artworkID": -353127685
+      },
+      {
+        "id": 6746730236,
+        "name": "Kluch",
+        "aliases": [
+          "Ключ",
+          "А-Ключ"
+        ],
+        "artworkID": -353127685
+      },
+      {
+        "id": 6755510943,
+        "name": "А-Интерьер",
+        "artworkID": -353127685
+      },
+      {
+        "id": 6755534634,
+        "name": "Альфото",
+        "artworkID": -353127685
+      },
+      {
+        "id": 6764576497,
+        "name": "Холдер",
+        "artworkID": -353127685
+      },
+      {
+        "id": 1633409806,
+        "name": "Деньги пришли",
+        "artworkID": -353127685
+      },
+      {
+        "id": 6444695749,
+        "name": "Деньги всем",
+        "artworkID": -353127685
+      },
+      {
+        "id": 6449499210,
+        "name": "Деньги в порядке",
+        "artworkID": -353127685
+      },
+      {
+        "id": 6462336276,
+        "name": "Деньги есть",
+        "artworkID": -353127685
+      }
+    ],
+    "artworkID": -353127685
+  },
+  {
+    "title": "Rutube",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 966511294,
+        "name": "RUTUBE",
+        "artworkID": -966511294
+      },
+      {
+        "id": 6760892177,
+        "name": "Startship Battle",
+        "artworkID": -966511294
+      }
+    ],
+    "category": "other",
+    "artworkID": -966511294
+  },
+  {
+    "title": "Okko",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 448868000,
+        "name": "Okko",
+        "artworkID": -448868000
+      }
+    ],
+    "category": "other",
+    "artworkID": -448868000
+  },
+  {
+    "title": "Лента",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1435905858,
+        "name": "ЛЕНТА — доставка продуктов",
+        "artworkID": -1435905858
+      },
+      {
+        "id": 6764573805,
+        "name": "Utkonos",
+        "artworkID": -1435905858
+      },
+      {
+        "id": 6773338874,
+        "name": "Л.Доставка",
+        "artworkID": -1435905858
+      },
+      {
+        "id": 6789156920,
+        "name": "Легко",
+        "artworkID": -1435905858
+      },
+      {
+        "id": 6796680119,
+        "name": "Лесента",
+        "artworkID": -1435905858
+      },
+      {
+        "id": 6797494251,
+        "name": "Быстро Продукты",
+        "artworkID": -1435905858
+      },
+      {
+        "id": 6816046522,
+        "name": "Лучше Онлайн",
+        "artworkID": -1435905858
+      }
+    ],
+    "category": "marketplace",
+    "artworkID": -1435905858
+  },
+  {
+    "title": "Лукойл",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 959900548,
+        "name": "АЗС ЛУКОЙЛ",
+        "artworkID": -959900548
+      },
+      {
+        "id": 1575375696,
+        "name": "ЛУКОЙЛ для бизнеса",
+        "bundleID": "com.licard.ios.b2b"
+      }
+    ],
+    "category": "other",
+    "artworkID": -959900548
+  },
+  {
+    "title": "ВТБ",
+    "category": "banks",
+    "aliases": [
+      "VTB"
+    ],
+    "apps": [
+      {
+        "id": 472951966,
+        "name": "ВТБ Онлайн",
+        "artworkID": -472951966
+      },
+      {
+        "id": 1621707689,
+        "name": "Прайм Баланс / Прайм Баланс Юником",
+        "aliases": [
+          "Прайм Баланс Юником"
+        ],
+        "artworkID": -472951966
+      },
+      {
+        "id": 6749962031,
+        "name": "Сириус",
+        "artworkID": -472951966
+      }
+    ],
+    "artworkID": -472951966
+  },
+  {
+    "title": "Совкомбанк",
+    "category": "banks",
+    "aliases": [
+      "Sovcombank"
+    ],
+    "apps": [
+      {
+        "id": 1208055056,
+        "name": "Халва — Совкомбанк",
+        "aliases": [
+          "Халва"
+        ],
+        "artworkID": -1208055056
+      },
+      {
+        "id": 1626988399,
+        "name": "ВсеКарты MDS",
+        "artworkID": -1208055056
+      },
+      {
+        "id": 6474597053,
+        "name": "Домашний Бюджет",
+        "artworkID": -1208055056
+      },
+      {
+        "id": 6502664656,
+        "name": "Еще Карты",
+        "artworkID": -1208055056
+      },
+      {
+        "id": 6523438248,
+        "name": "Карты Плюс",
+        "artworkID": -1208055056
+      },
+      {
+        "id": 6670317115,
+        "name": "Смарт Бюджет",
+        "artworkID": -1208055056
+      },
+      {
+        "id": 6736403320,
+        "name": "Бонус Карты",
+        "artworkID": -1208055056
+      },
+      {
+        "id": 6737838839,
+        "name": "Еще карты+",
+        "artworkID": -1208055056
+      },
+      {
+        "id": 6743214681,
+        "name": "Мой Бюджет+",
+        "artworkID": -1208055056
+      },
+      {
+        "id": 6745510393,
+        "name": "MoneyTrack",
+        "artworkID": -1208055056
+      },
+      {
+        "id": 6748080126,
+        "name": "Тратиум",
+        "artworkID": -1208055056
+      },
+      {
+        "id": 6754170588,
+        "name": "Мой отзыв",
+        "artworkID": -1208055056
+      },
+      {
+        "id": 6755602284,
+        "name": "Сравни",
+        "artworkID": -1208055056
+      },
+      {
+        "id": 6758455334,
+        "name": "Финграм",
+        "artworkID": -1208055056
+      },
+      {
+        "id": 6760401373,
+        "name": "СКБ. Скидки. Купоны. Бонусы",
+        "artworkID": -1208055056
+      },
+      {
+        "id": 6793069530,
+        "name": "Синоптик+",
+        "artworkID": -1208055056
+      },
+      {
+        "id": 6803087901,
+        "name": "SCB Notes",
+        "artworkID": -1208055056
+      }
+    ],
+    "artworkID": -1208055056
+  },
+  {
+    "title": "Россельхозбанк",
+    "category": "banks",
+    "aliases": [
+      "РСХБ",
+      "RSHB"
+    ],
+    "apps": [
+      {
+        "id": 1117817509,
+        "name": "РСХБ Онлайн",
+        "artworkID": -1117817509
+      },
+      {
+        "id": 6446368818,
+        "name": "Берегу",
+        "artworkID": -1117817509
+      },
+      {
+        "id": 6503945824,
+        "name": "Свои Финансы",
+        "artworkID": -1117817509
+      },
+      {
+        "id": 6740397100,
+        "name": "Учёт надоя",
+        "artworkID": -1117817509
+      },
+      {
+        "id": 6741426629,
+        "name": "ПРОкурочка",
+        "artworkID": -1117817509
+      },
+      {
+        "id": 6754039506,
+        "name": "Ягодный фест",
+        "artworkID": -1117817509
+      },
+      {
+        "id": 6756363114,
+        "name": "АгроСкан",
+        "artworkID": -1117817509
+      },
+      {
+        "id": 6760112867,
+        "name": "Pro Зерно",
+        "artworkID": -1117817509
+      },
+      {
+        "id": 6761167558,
+        "name": "ПРО Жарка",
+        "artworkID": -1117817509
+      },
+      {
+        "id": 6763329618,
+        "name": "Бычок Каберне",
+        "artworkID": -1117817509
+      },
+      {
+        "id": 6817277802,
+        "name": "Любовь и гуси",
+        "artworkID": -1117817509
+      }
+    ],
+    "artworkID": -1117817509
+  },
+  {
+    "title": "ПСБ",
+    "category": "banks",
+    "aliases": [
+      "Промсвязьбанк",
+      "PSB"
+    ],
+    "apps": [
+      {
+        "id": 548000415,
+        "name": "ПСБ",
+        "artworkID": -548000415
+      },
+      {
+        "id": 6443545473,
+        "name": "Афина бюджет",
+        "artworkID": -548000415
+      },
+      {
+        "id": 6453890399,
+        "name": "Наличность",
+        "artworkID": -548000415
+      },
+      {
+        "id": 6754325353,
+        "name": "Наливаем кофе",
+        "artworkID": -548000415
+      },
+      {
+        "id": 6754700095,
+        "name": "Чайная церемония",
+        "artworkID": -548000415
+      }
+    ],
+    "artworkID": -548000415
+  },
+  {
+    "title": "VK Мессенджер",
+    "category": "social",
+    "aliases": [
+      "ВК Мессенджер"
+    ],
+    "apps": [
+      {
+        "id": 1441659687,
+        "name": "VK Мессенджер",
+        "artworkID": -1441659687
+      }
+    ],
+    "artworkID": -1441659687
+  },
+  {
+    "title": "СберКидс",
+    "category": "banks",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1407713839,
+        "name": "СберKids",
+        "artworkID": -1407713839
+      },
+      {
+        "id": 6743345077,
+        "name": "KID5",
+        "artworkID": -1407713839
+      },
+      {
+        "id": 6752469817,
+        "name": "Пулп",
+        "artworkID": -1407713839
+      },
+      {
+        "id": 6760183578,
+        "name": "Smart Quiz",
+        "artworkID": -1407713839
+      },
+      {
+        "id": 6789069556,
+        "name": "SpeakaBoo",
+        "artworkID": -1407713839
+      }
+    ],
+    "artworkID": -1407713839
+  },
+  {
+    "title": "Юла",
+    "category": "marketplace",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1016489154,
+        "name": "Юла",
+        "artworkID": -1016489154
+      }
+    ],
+    "artworkID": -1016489154
+  },
+  {
+    "title": "ВТБ Мобайл",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1477334014,
+        "name": "ВТБ Мобайл: оператор связи",
+        "bundleID": "ru.vtbmobile.client",
+        "artworkID": -1477334014
+      }
+    ],
+    "category": "other",
+    "artworkID": -1477334014
+  },
+  {
+    "title": "Yota",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 871741640,
+        "name": "Yota",
+        "artworkID": -871741640
+      }
+    ],
+    "category": "other",
+    "artworkID": -871741640
+  },
+  {
+    "title": "Газпромбанк",
+    "category": "banks",
+    "aliases": [
+      "ГПБ",
+      "Gazprombank"
+    ],
+    "apps": [
+      {
+        "id": 1406492297,
+        "name": "Телекард 2.0",
+        "aliases": [
+          "Телекард 2.0"
+        ],
+        "artworkID": -1406492297
+      },
+      {
+        "id": 6482298042,
+        "name": "Спутник по вопросам",
+        "artworkID": -1406492297
+      },
+      {
+        "id": 6648796739,
+        "name": "В балансе",
+        "artworkID": -1406492297
+      },
+      {
+        "id": 6738935433,
+        "name": "YourShopper",
+        "artworkID": -1406492297
+      },
+      {
+        "id": 6739004924,
+        "name": "CashHunter",
+        "artworkID": -1406492297
+      },
+      {
+        "id": 6742747677,
+        "name": "Sphere Browser",
+        "artworkID": -1406492297
+      },
+      {
+        "id": 6746754412,
+        "name": "До вершины",
+        "artworkID": -1406492297
+      },
+      {
+        "id": 6755891115,
+        "name": "Цифровой сейф",
+        "artworkID": -1406492297
+      },
+      {
+        "id": 6756115455,
+        "name": "GiftMate",
+        "artworkID": -1406492297
+      }
+    ],
+    "artworkID": -1406492297
+  },
+  {
+    "title": "Ренессанс Банк",
+    "category": "banks",
+    "aliases": [
+      "Ренессанс Кредит"
+    ],
+    "apps": [
+      {
+        "id": 1083085558,
+        "name": "Ренессанс Банк",
+        "artworkID": -1083085558
+      }
+    ],
+    "artworkID": -1083085558
+  },
+  {
+    "title": "Домклик",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1143031400,
+        "name": "Домклик",
+        "artworkID": -1143031400
+      },
+      {
+        "id": 1660762523,
+        "name": "ДКлик",
+        "artworkID": -1143031400
+      },
+      {
+        "id": 6742458786,
+        "name": "Power Place",
+        "artworkID": -1143031400
+      },
+      {
+        "id": 6744403281,
+        "name": "Путь до дома",
+        "artworkID": -1143031400
+      },
+      {
+        "id": 6746125149,
+        "name": "Дом Лака",
+        "artworkID": -1143031400
+      },
+      {
+        "id": 6755679069,
+        "name": "Дом счастья",
+        "artworkID": -1143031400
+      },
+      {
+        "id": 6756063248,
+        "name": "Дом Гид",
+        "artworkID": -1143031400
+      },
+      {
+        "id": 6760753007,
+        "name": "Дом семьи",
+        "artworkID": -1143031400
+      }
+    ],
+    "category": "finance",
+    "artworkID": -1143031400
+  },
+  {
+    "title": "Маруся",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1467719381,
+        "name": "Маруся",
+        "artworkID": -1467719381
+      }
+    ],
+    "category": "other",
+    "artworkID": -1467719381
+  },
+  {
+    "title": "СберБизнес",
+    "category": "banks",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 899985834,
+        "name": "СберБизнес",
+        "artworkID": -899985834
+      },
+      {
+        "id": 1641287030,
+        "name": "Поддержка Бизнеса",
+        "artworkID": -899985834
+      },
+      {
+        "id": 6497877442,
+        "name": "Бизнес-трекер",
+        "artworkID": -899985834
+      },
+      {
+        "id": 6739614208,
+        "name": "Бизнес-паспорт",
+        "artworkID": -899985834
+      },
+      {
+        "id": 6744931917,
+        "name": "Бизнес-поток",
+        "artworkID": -899985834
+      },
+      {
+        "id": 6755140000,
+        "name": "Firma",
+        "artworkID": -899985834
+      },
+      {
+        "id": 6762198617,
+        "name": "AI dente",
+        "artworkID": -899985834
+      }
+    ],
+    "artworkID": -899985834
+  },
+  {
+    "title": "Купер",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1166642457,
+        "name": "СберМаркет",
+        "artworkID": -1166642457
+      },
+      {
+        "id": 6446631659,
+        "name": "СуперМаркет",
+        "artworkID": -1166642457
+      },
+      {
+        "id": 6505025679,
+        "name": "Купер",
+        "artworkID": -1166642457
+      },
+      {
+        "id": 6744357761,
+        "name": "Velo",
+        "artworkID": -1166642457
+      },
+      {
+        "id": 6762630283,
+        "name": "Купер-доставка супер",
+        "artworkID": -1166642457
+      }
+    ],
+    "category": "marketplace",
+    "artworkID": -1166642457
+  },
+  {
+    "title": "S7 Airlines",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 552920434,
+        "name": "S7 Airlines",
+        "artworkID": -552920434
+      },
+      {
+        "id": 6746844981,
+        "name": "Учебник Путешествий",
+        "artworkID": -552920434
+      },
+      {
+        "id": 6755426632,
+        "name": "Узнай Сибирь",
+        "artworkID": -552920434
+      }
+    ],
+    "category": "other",
+    "artworkID": -552920434
+  },
+  {
+    "title": "Hay Day",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 506627515,
+        "name": "Hay Day",
+        "bundleID": "com.supercell.soil",
+        "artworkID": -506627515
+      }
+    ],
+    "category": "games",
+    "artworkID": -506627515
+  },
+  {
+    "title": "СБПэй",
+    "category": "finance",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1574648369,
+        "name": "СБПэй",
+        "aliases": [
+          "СБП",
+          "SBPay"
+        ],
+        "artworkID": -1574648369
+      }
+    ],
+    "artworkID": -1574648369
+  },
+  {
+    "title": "Аэрофлот",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 580243869,
+        "name": "Аэрофлот",
+        "artworkID": -580243869
+      }
+    ],
+    "category": "other",
+    "artworkID": -580243869
+  },
+  {
+    "title": "Clash of Clans",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 529479190,
+        "name": "Clash of Clans",
+        "bundleID": "com.supercell.magic",
+        "artworkID": -529479190
+      }
+    ],
+    "category": "games",
+    "artworkID": -529479190
+  },
+  {
+    "title": "Т-Инвестиции",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1183786286,
+        "name": "Т-Инвестиции",
+        "artworkID": -1183786286
+      },
+      {
+        "id": 6473534105,
+        "name": "Календарь Инвестора",
+        "artworkID": -1183786286
+      },
+      {
+        "id": 6503053483,
+        "name": "TeaTime",
+        "artworkID": -1183786286
+      },
+      {
+        "id": 6633434017,
+        "name": "Точка Профита",
+        "artworkID": -1183786286
+      },
+      {
+        "id": 6742496173,
+        "name": "Твоя Стратегия",
+        "artworkID": -1183786286
+      },
+      {
+        "id": 6744675945,
+        "name": "Шах и мат",
+        "artworkID": -1183786286
+      },
+      {
+        "id": 6744684419,
+        "name": "Office-Capital",
+        "artworkID": -1183786286
+      },
+      {
+        "id": 6755315686,
+        "name": "Финансист",
+        "artworkID": -1183786286
+      },
+      {
+        "id": 6756877753,
+        "name": "Active Lab",
+        "artworkID": -1183786286
+      },
+      {
+        "id": 6759036480,
+        "name": "Накопи Фест",
+        "artworkID": -1183786286
+      },
+      {
+        "id": 6763549416,
+        "name": "SilentFund",
+        "artworkID": -1183786286
+      },
+      {
+        "id": 6774562548,
+        "name": "EatsRate",
+        "artworkID": -1183786286
+      },
+      {
+        "id": 6799090729,
+        "name": "FuelInTime",
+        "artworkID": -1183786286
+      }
+    ],
+    "category": "finance",
+    "artworkID": -1183786286
+  },
+  {
+    "title": "Brawl Stars",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1229016807,
+        "name": "Brawl Stars",
+        "bundleID": "com.supercell.laser",
+        "artworkID": -1229016807
+      }
+    ],
+    "category": "games",
+    "artworkID": -1229016807
+  },
+  {
+    "title": "МТС Банк",
+    "category": "banks",
+    "aliases": [
+      "МТС Деньги",
+      "MTS Bank"
+    ],
+    "apps": [
+      {
+        "id": 1184367593,
+        "name": "МТС Банк",
+        "artworkID": -1184367593
+      },
+      {
+        "id": 6744692203,
+        "name": "Кофе в Кармане",
+        "artworkID": -1184367593
+      },
+      {
+        "id": 6745097862,
+        "name": "Дом йоги",
+        "artworkID": -1184367593
+      },
+      {
+        "id": 6754071902,
+        "name": "Пять монет",
+        "artworkID": -1184367593
+      }
+    ],
+    "artworkID": -1184367593
+  },
+  {
+    "title": "Premier",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1334187043,
+        "name": "PREMIER",
+        "artworkID": -1334187043
+      },
+      {
+        "id": 6505146134,
+        "name": "One",
+        "artworkID": -1334187043
+      },
+      {
+        "id": 6773297506,
+        "name": "PianoWave",
+        "artworkID": -1334187043
+      }
+    ],
+    "category": "other",
+    "artworkID": -1334187043
+  },
+  {
+    "title": "Spotify",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 324684580,
+        "name": "Spotify",
+        "bundleID": "com.spotify.client",
+        "artworkID": -324684580
+      }
+    ],
+    "category": "streaming",
+    "artworkID": -324684580
+  },
+  {
+    "title": "Clash Royale",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1053012308,
+        "name": "Clash Royale",
+        "bundleID": "com.supercell.scroll",
+        "artworkID": -1053012308
+      }
+    ],
+    "category": "games",
+    "artworkID": -1053012308
+  },
+  {
+    "title": "Ак Барс",
+    "category": "banks",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1264479292,
+        "name": "Ак Барс Онлайн",
+        "artworkID": -1264479292
+      },
+      {
+        "id": 6760996101,
+        "name": "Татарстан Читает",
+        "artworkID": -1264479292
+      },
+      {
+        "id": 6795951330,
+        "name": "Все Учтено",
+        "artworkID": -1264479292
+      }
+    ],
+    "artworkID": -1264479292
+  },
+  {
+    "title": "VK Знакомства",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1330509645,
+        "name": "VK Dating",
+        "artworkID": -1330509645
+      },
+      {
+        "id": 6449036810,
+        "name": "VK Знакомства",
+        "artworkID": -1330509645
+      }
+    ],
+    "category": "social",
+    "artworkID": -1330509645
+  },
+  {
+    "title": "Teboil",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1668947265,
+        "name": "TEBOIL",
+        "artworkID": -1668947265
+      }
+    ],
+    "category": "other",
+    "artworkID": -1668947265
+  },
+  {
+    "title": "Банк Санкт-Петербург",
+    "category": "banks",
+    "aliases": [
+      "БСПБ",
+      "BSPB"
+    ],
+    "apps": [
+      {
+        "id": 531096347,
+        "name": "Банк Санкт-Петербург",
+        "artworkID": -531096347
+      },
+      {
+        "id": 1480827353,
+        "name": "БСПБ 2022",
+        "artworkID": -531096347
+      }
+    ],
+    "artworkID": -531096347
+  },
+  {
+    "title": "Звук",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 833449999,
+        "name": "Звук",
+        "artworkID": -833449999
+      },
+      {
+        "id": 6443779583,
+        "name": "Мой Звук",
+        "artworkID": -833449999
+      },
+      {
+        "id": 6744154094,
+        "name": "Сила Звука",
+        "artworkID": -833449999
+      }
+    ],
+    "category": "other",
+    "artworkID": -833449999
+  },
+  {
+    "title": "Romance Club",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1300588558,
+        "name": "Romance Club - Stories I Play",
+        "bundleID": "com.yourstoryinteractive.sails.pirate.adventure",
+        "artworkID": -1300588558
+      }
+    ],
+    "category": "games",
+    "artworkID": -1300588558
+  },
+  {
+    "title": "Cooking Fever",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 714796093,
+        "name": "Cooking Fever: Restaurant Game",
+        "bundleID": "com.nordcurrent.canteenhd",
+        "artworkID": -714796093
+      }
+    ],
+    "category": "games",
+    "artworkID": -714796093
+  },
+  {
+    "title": "Уралсиб",
+    "category": "banks",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 808733030,
+        "name": "Уралсиб Онлайн",
+        "artworkID": -808733030
+      },
+      {
+        "id": 1451514669,
+        "name": "Deliver-ЭТН",
+        "artworkID": -808733030
+      },
+      {
+        "id": 6447505026,
+        "name": "QRal",
+        "artworkID": -808733030
+      },
+      {
+        "id": 6480298953,
+        "name": "My Little Wishlist",
+        "artworkID": -808733030
+      }
+    ],
+    "artworkID": -808733030
+  },
+  {
+    "title": "Автодор",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1497865709,
+        "name": "Автодор",
+        "artworkID": -1497865709
+      }
+    ],
+    "category": "other",
+    "artworkID": -1497865709
+  },
+  {
+    "title": "VK Видео Live",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 6444361252,
+        "name": "VK Видео Live",
+        "artworkID": -6444361252
+      }
+    ],
+    "category": "other",
+    "artworkID": -6444361252
+  },
+  {
+    "title": "VK Teams",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1459096573,
+        "name": "VK Teams",
+        "artworkID": -1459096573
+      }
+    ],
+    "category": "social",
+    "artworkID": -1459096573
+  },
+  {
+    "title": "HTX",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1023263342,
+        "name": "HTX: Buy BTC, Crypto Exchange",
+        "artworkID": -1023263342
+      }
+    ],
+    "category": "finance",
+    "artworkID": -1023263342
+  },
+  {
+    "title": "СберИнвестиции",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1241911264,
+        "name": "СберИнвестиции",
+        "artworkID": -1241911264
+      },
+      {
+        "id": 1628119822,
+        "name": "Инвстр",
+        "artworkID": -1241911264
+      },
+      {
+        "id": 6443989999,
+        "name": "Новый Инвестор",
+        "artworkID": -1241911264
+      },
+      {
+        "id": 6479963271,
+        "name": "Сфера Инвестиции",
+        "artworkID": -1241911264
+      },
+      {
+        "id": 6741842732,
+        "name": "Стратегия",
+        "artworkID": -1241911264
+      },
+      {
+        "id": 6748446597,
+        "name": "DriveInvest",
+        "artworkID": -1241911264
+      },
+      {
+        "id": 6756063815,
+        "name": "Petfolio",
+        "artworkID": -1241911264
+      },
+      {
+        "id": 6759408046,
+        "name": "Состояние",
+        "artworkID": -1241911264
+      },
+      {
+        "id": 6770613706,
+        "name": "Актив",
+        "artworkID": -1241911264
+      },
+      {
+        "id": 6771044537,
+        "name": "Сияние",
+        "artworkID": -1241911264
+      }
+    ],
+    "category": "finance",
+    "artworkID": -1241911264
+  },
+  {
+    "title": "Hill Climb Racing",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 564540143,
+        "name": "Hill Climb Racing",
+        "bundleID": "com.fingersoft.hillclimbracing",
+        "artworkID": -564540143
+      }
+    ],
+    "category": "games",
+    "artworkID": -564540143
+  },
+  {
+    "title": "AliExpress",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 436672029,
+        "name": "AliExpress - Shopping App",
+        "bundleID": "com.alibaba.iAliexpress",
+        "artworkID": -436672029
+      }
+    ],
+    "category": "marketplace",
+    "artworkID": -436672029
+  },
+  {
+    "title": "Банк ДОМ.РФ",
+    "category": "banks",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1225153051,
+        "name": "Банк ДОМ.РФ",
+        "artworkID": -1225153051
+      },
+      {
+        "id": 1622348767,
+        "name": "ДОМ.РФ Банк",
+        "artworkID": -1225153051
+      },
+      {
+        "id": 6745002046,
+        "name": "Генератор слов",
+        "artworkID": -1225153051
+      },
+      {
+        "id": 6747419726,
+        "name": "SmartDocs",
+        "artworkID": -1225153051
+      },
+      {
+        "id": 6754283810,
+        "name": "Home Ключи",
+        "artworkID": -1225153051
+      }
+    ],
+    "artworkID": -1225153051
+  },
+  {
+    "title": "Новикомбанк",
+    "category": "banks",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1292190302,
+        "name": "Новикомбанк",
+        "artworkID": -1292190302
+      },
+      {
+        "id": 1672206897,
+        "name": "НовАктив",
+        "artworkID": -1292190302
+      },
+      {
+        "id": 6746536606,
+        "name": "PDF Мастер",
+        "artworkID": -1292190302
+      },
+      {
+        "id": 6752381465,
+        "name": "Uchet",
+        "artworkID": -1292190302
+      },
+      {
+        "id": 6764754827,
+        "name": "LunarCode",
+        "artworkID": -1292190302
+      }
+    ],
+    "artworkID": -1292190302
+  },
+  {
+    "title": "Angry Birds 2",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 880047117,
+        "name": "Angry Birds 2",
+        "bundleID": "com.rovio.baba",
+        "artworkID": -880047117
+      }
+    ],
+    "category": "games",
+    "artworkID": -880047117
+  },
+  {
+    "title": "Tinder",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 547702041,
+        "name": "Tinder Dating App: Date & Chat",
+        "bundleID": "com.cardify.tinder",
+        "artworkID": -547702041
+      }
+    ],
+    "category": "social",
+    "artworkID": -547702041
+  },
+  {
+    "title": "Дзен",
+    "category": "other",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1343242452,
+        "name": "Дзен",
+        "artworkID": -1343242452
+      }
+    ],
+    "artworkID": -1343242452
+  },
+  {
+    "title": "БКС Мир инвестиций",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1033882791,
+        "name": "БКС Мир инвестиций",
+        "artworkID": -1033882791
+      }
+    ],
+    "category": "finance",
+    "artworkID": -1033882791
+  },
+  {
+    "title": "Documents",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 364901807,
+        "name": "Documents - File Manager",
+        "bundleID": "com.readdle.ReaddleDocsIPad",
+        "artworkID": -364901807
+      }
+    ],
+    "category": "other",
+    "artworkID": -364901807
+  },
+  {
+    "title": "МКБ",
+    "category": "banks",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1135404935,
+        "name": "МКБ Онлайн",
+        "artworkID": -1135404935
+      },
+      {
+        "id": 1641088465,
+        "name": "К Деньгам",
+        "artworkID": -1135404935
+      },
+      {
+        "id": 6639618389,
+        "name": "М Старт",
+        "artworkID": -1135404935
+      },
+      {
+        "id": 6740999029,
+        "name": "SaveLoyal",
+        "artworkID": -1135404935
+      }
+    ],
+    "artworkID": -1135404935
+  },
+  {
+    "title": "GTA: Vice City",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 578448682,
+        "name": "GTA: Vice City",
+        "bundleID": "com.rockstargames.gta3vc",
+        "artworkID": -578448682
+      },
+      {
+        "id": 6468845173,
+        "name": "GTA: Vice City – Definitive",
+        "bundleID": "com.rockstargames.gtavc.de"
+      }
+    ],
+    "category": "games",
+    "artworkID": -578448682
+  },
+  {
+    "title": "World of Tanks Blitz",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 859204347,
+        "name": "World of Tanks Blitz",
+        "bundleID": "net.wargaming.wotblitz",
+        "artworkID": -859204347
+      }
+    ],
+    "category": "games",
+    "artworkID": -859204347
+  },
+  {
+    "title": "Score! Hero",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 847492141,
+        "name": "Score! Hero",
+        "bundleID": "com.firsttouch.story",
+        "artworkID": -847492141
+      }
+    ],
+    "category": "games",
+    "artworkID": -847492141
+  },
+  {
+    "title": "Сургутнефтегазбанк",
+    "category": "banks",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1346445614,
+        "name": "СНГБ Онлайн",
+        "artworkID": -1346445614
+      },
+      {
+        "id": 6744011402,
+        "name": "BNG",
+        "artworkID": -1346445614
+      },
+      {
+        "id": 6776650255,
+        "name": "Черника Онлайн",
+        "artworkID": -1346445614
+      }
+    ],
+    "artworkID": -1346445614
+  },
+  {
+    "title": "Банк Зенит",
+    "category": "banks",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1187159866,
+        "name": "Зенит Онлайн",
+        "artworkID": -1187159866
+      },
+      {
+        "id": 6499341355,
+        "name": "YourMoney-Wallet",
+        "artworkID": -1187159866
+      },
+      {
+        "id": 6751586970,
+        "name": "MyCompanion",
+        "artworkID": -1187159866
+      },
+      {
+        "id": 6756575673,
+        "name": "DriveFlow",
+        "artworkID": -1187159866
+      },
+      {
+        "id": 6759723138,
+        "name": "TimeToTravel",
+        "artworkID": -1187159866
+      },
+      {
+        "id": 6774559056,
+        "name": "MySaveSpot",
+        "artworkID": -1187159866
+      }
+    ],
+    "artworkID": -1187159866
+  },
+  {
+    "title": "Gangstar Vegas",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 571393580,
+        "name": "Gangstar Vegas - Mafia action",
+        "bundleID": "com.gameloft.gangstar4",
+        "artworkID": -571393580
+      }
+    ],
+    "category": "games",
+    "artworkID": -571393580
+  },
+  {
+    "title": "Badoo",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 351331194,
+        "name": "Badoo Dating: Meet New People",
+        "bundleID": "com.badoo.Badoo",
+        "artworkID": -351331194
+      }
+    ],
+    "category": "social",
+    "artworkID": -351331194
+  },
+  {
+    "title": "Minecraft",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 479516143,
+        "name": "Minecraft",
+        "bundleID": "com.mojang.minecraftpe",
+        "artworkID": -479516143
+      }
+    ],
+    "category": "games",
+    "artworkID": -479516143
+  },
+  {
+    "title": "GTA: Liberty City Stories",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1061802598,
+        "name": "GTA: Liberty City Stories",
+        "bundleID": "com.rockstargames.gtalcs",
+        "artworkID": -1061802598
+      }
+    ],
+    "category": "games",
+    "artworkID": -1061802598
+  },
+  {
+    "title": "eFootball",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1117270703,
+        "name": "eFootball",
+        "bundleID": "jp.konami.pesactionmobile",
+        "artworkID": -1117270703
+      }
+    ],
+    "category": "games",
+    "artworkID": -1117270703
+  },
+  {
+    "title": "Mortal Kombat",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 949701151,
+        "name": "Mortal Kombat",
+        "bundleID": "com.wb.MK.Brawler2015",
+        "artworkID": -949701151
+      }
+    ],
+    "category": "games",
+    "artworkID": -949701151
+  },
+  {
+    "title": "Canva",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 897446215,
+        "name": "Canva AI Photo & Video Editor",
+        "bundleID": "com.canva.canvaeditor",
+        "artworkID": -897446215
+      }
+    ],
+    "category": "other",
+    "artworkID": -897446215
+  },
+  {
+    "title": "VK Клипы",
+    "category": "social",
+    "aliases": [
+      "ВК Клипы"
+    ],
+    "apps": [
+      {
+        "id": 1615733452,
+        "name": "VK Клипы",
+        "artworkID": -1615733452
+      }
+    ],
+    "artworkID": -1615733452
+  },
+  {
+    "title": "Azar",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 972558973,
+        "name": "Azar: Chat, Meet Friends",
+        "bundleID": "com.hpcnt.azar",
+        "artworkID": -972558973
+      }
+    ],
+    "category": "social",
+    "artworkID": -972558973
+  },
+  {
+    "title": "СберМобайл",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 6496866404,
+        "name": "СберМобайл",
+        "artworkID": -6496866404
+      },
+      {
+        "id": 6748470428,
+        "name": "Карта вышек",
+        "artworkID": -6496866404
+      },
+      {
+        "id": 6760995523,
+        "name": "Фокус: Цифровой детокс",
+        "artworkID": -6496866404
+      },
+      {
+        "id": 6763622616,
+        "name": "Мобио",
+        "artworkID": -6496866404
+      }
+    ],
+    "category": "other",
+    "artworkID": -6496866404
+  },
+  {
+    "title": "Angry Birds Friends",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 555936735,
+        "name": "Angry Birds Friends",
+        "bundleID": "com.rovio.angrybirdsfriends",
+        "artworkID": -555936735
+      }
+    ],
+    "category": "games",
+    "artworkID": -555936735
+  },
+  {
+    "title": "UNO!",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1344700142,
+        "name": "UNO!™",
+        "bundleID": "com.mattel163.uno",
+        "artworkID": -1344700142
+      }
+    ],
+    "category": "games",
+    "artworkID": -1344700142
+  },
+  {
+    "title": "Hill Climb Racing 2",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1146465836,
+        "name": "Hill Climb Racing 2",
+        "bundleID": "com.fingersoft.hillclimbracing2",
+        "artworkID": -1146465836
+      }
+    ],
+    "category": "games",
+    "artworkID": -1146465836
+  },
+  {
+    "title": "Netflix",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 363590051,
+        "name": "Netflix",
+        "bundleID": "com.netflix.Netflix",
+        "artworkID": -363590051
+      }
+    ],
+    "category": "streaming",
+    "artworkID": -363590051
+  },
+  {
+    "title": "POIZON",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1509915974,
+        "name": "POIZON - Sneakers & Apparel",
+        "bundleID": "com.shizhuang.poizon.hk",
+        "artworkID": -1509915974
+      }
+    ],
+    "category": "marketplace",
+    "artworkID": -1509915974
+  },
+  {
+    "title": "Хоум Банк",
+    "category": "banks",
+    "aliases": [
+      "Хоум Кредит",
+      "Home Credit"
+    ],
+    "apps": [
+      {
+        "id": 1061008282,
+        "name": "Хоум Кредит",
+        "artworkID": -1061008282
+      }
+    ],
+    "artworkID": -1061008282
+  },
+  {
+    "title": "БКС Банк",
+    "category": "banks",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1433896011,
+        "name": "БКС Банк",
+        "artworkID": -1433896011
+      }
+    ],
+    "artworkID": -1433896011
+  },
+  {
+    "title": "VK Admin",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1219369741,
+        "name": "VK Admin",
+        "artworkID": -1219369741
+      }
+    ],
+    "category": "social",
+    "artworkID": -1219369741
+  },
+  {
+    "title": "TikTok Pro",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 6741796873,
+        "name": "TikTok Pro - Events",
+        "bundleID": "com.ss.iphone.ugc.tiktok.pro",
+        "artworkID": -6741796873
+      }
+    ],
+    "category": "social",
+    "artworkID": -6741796873
+  },
+  {
+    "title": "TikTok Studio",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 6478151677,
+        "name": "TikTok Studio",
+        "bundleID": "com.ss.iphone.tt.creator",
+        "artworkID": -6478151677
+      }
+    ],
+    "category": "social",
+    "artworkID": -6478151677
+  },
+  {
+    "title": "РСХБ Бизнес",
+    "category": "banks",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 6761844867,
+        "name": "Тракторный клуб",
+        "artworkID": -6761844867
+      }
+    ],
+    "artworkID": -6761844867
+  },
+  {
+    "title": "Цифра банк",
+    "category": "banks",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1226994609,
+        "name": "Цифра банк",
+        "artworkID": -1226994609
+      },
+      {
+        "id": 6759003891,
+        "name": "Цифра.банк",
+        "artworkID": -1226994609
+      }
+    ],
+    "artworkID": -1226994609
+  },
+  {
+    "title": "Boom Beach",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 672150402,
+        "name": "Boom Beach",
+        "bundleID": "com.supercell.reef",
+        "artworkID": -672150402
+      }
+    ],
+    "category": "games",
+    "artworkID": -672150402
+  },
+  {
+    "title": "Asphalt 9: Legends",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 805603214,
+        "name": "Asphalt 9: Legends",
+        "bundleID": "com.gameloft.asphalt9",
+        "artworkID": -805603214
+      }
+    ],
+    "category": "games",
+    "artworkID": -805603214
+  },
+  {
+    "title": "CSR 2",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 887947640,
+        "name": "CSR 2 - Realistic Drag Racing",
+        "bundleID": "com.naturalmotion.customstreetracer2",
+        "artworkID": -887947640
+      }
+    ],
+    "category": "games",
+    "artworkID": -887947640
+  },
+  {
+    "title": "Where's My Water? 2",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 638853147,
+        "name": "Where's My Water? 2",
+        "bundleID": "com.disney.wheresmywater2",
+        "artworkID": -638853147
+      }
+    ],
+    "category": "games",
+    "artworkID": -638853147
+  },
+  {
+    "title": "Candy Crush Saga",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 553834731,
+        "name": "Candy Crush Saga",
+        "bundleID": "com.midasplayer.apps.candycrushsaga",
+        "artworkID": -553834731
+      }
+    ],
+    "category": "games",
+    "artworkID": -553834731
+  },
+  {
+    "title": "Dream League Soccer",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1462911602,
+        "name": "Dream League Soccer 2026",
+        "bundleID": "com.firsttouch.dls7",
+        "artworkID": -1462911602
+      }
+    ],
+    "category": "games",
+    "artworkID": -1462911602
+  },
+  {
+    "title": "Airline Commander",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1333476679,
+        "name": "Airline Commander: Flight Game",
+        "bundleID": "it.rortos.realflight",
+        "artworkID": -1333476679
+      }
+    ],
+    "category": "games",
+    "artworkID": -1333476679
+  },
+  {
+    "title": "Adorable Home",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1486637414,
+        "name": "Adorable Home",
+        "bundleID": "com.hyperbeard.adorablehome",
+        "artworkID": -1486637414
+      }
+    ],
+    "category": "games",
+    "artworkID": -1486637414
+  },
+  {
+    "title": "Delta Force",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 6451399876,
+        "name": "Delta Force",
+        "bundleID": "com.proxima.dfm",
+        "artworkID": -6451399876
+      }
+    ],
+    "category": "games",
+    "artworkID": -6451399876
+  },
+  {
+    "title": "Rebel Racing",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1321463207,
+        "name": "Rebel Racing",
+        "bundleID": "com.hutchgames.rebelracing",
+        "artworkID": -1321463207
+      }
+    ],
+    "category": "games",
+    "artworkID": -1321463207
+  },
+  {
+    "title": "H&M",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 834465911,
+        "name": "H&M",
+        "bundleID": "com.hm.goe",
+        "artworkID": -834465911
+      }
+    ],
+    "category": "marketplace",
+    "artworkID": -834465911
+  },
+  {
+    "title": "Temu",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1641486558,
+        "name": "Temu: Shop Like a Billionaire",
+        "bundleID": "com.einnovation.temu",
+        "artworkID": -1641486558
+      }
+    ],
+    "category": "marketplace",
+    "artworkID": -1641486558
+  },
+  {
+    "title": "Pinduoduo",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1044283059,
+        "name": "Pinduoduo",
+        "bundleID": "com.xunmeng.pinduoduo",
+        "artworkID": -1044283059
+      }
+    ],
+    "category": "marketplace",
+    "artworkID": -1044283059
+  },
+  {
+    "title": "adidas",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1266591536,
+        "name": "adidas: Shop Shoes & Clothing",
+        "bundleID": "com.adidas.app",
+        "artworkID": -1266591536
+      }
+    ],
+    "category": "marketplace",
+    "artworkID": -1266591536
+  },
+  {
+    "title": "Notion",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1232780281,
+        "name": "Notion: Notes, Tasks, AI",
+        "bundleID": "notion.id",
+        "artworkID": -1232780281
+      }
+    ],
+    "category": "other",
+    "artworkID": -1232780281
+  },
+  {
+    "title": "Goodnotes",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1444383602,
+        "name": "Goodnotes: AI Notes, Docs, PDF",
+        "bundleID": "com.goodnotesapp.x",
+        "artworkID": -1444383602
+      }
+    ],
+    "category": "other",
+    "artworkID": -1444383602
+  },
+  {
+    "title": "Росбанк",
+    "category": "banks",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1438090038,
+        "name": "РОСБАНК Онлайн",
+        "artworkID": -1438090038
+      }
+    ],
+    "artworkID": -1438090038
+  },
+  {
+    "title": "ВТБ Мои Инвестиции",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1364026756,
+        "name": "ВТБ Мои Инвестиции",
+        "artworkID": -1364026756
+      },
+      {
+        "id": 1631881739,
+        "name": "Орбита",
+        "artworkID": -1364026756
+      },
+      {
+        "id": 6504093824,
+        "name": "Ferrum",
+        "artworkID": -1364026756
+      },
+      {
+        "id": 6755385973,
+        "name": "Artemida",
+        "artworkID": -1364026756
+      },
+      {
+        "id": 6760404176,
+        "name": "Kronum",
+        "artworkID": -1364026756
+      },
+      {
+        "id": 6761362784,
+        "name": "Agnia",
+        "artworkID": -1364026756
+      },
+      {
+        "id": 6762623518,
+        "name": "Astero",
+        "artworkID": -1364026756
+      },
+      {
+        "id": 6803519628,
+        "name": "Kafario",
+        "artworkID": -1364026756
+      }
+    ],
+    "category": "finance",
+    "artworkID": -1364026756
+  },
+  {
+    "title": "VK Звонки",
+    "category": "social",
+    "aliases": [
+      "ВК Звонки"
+    ],
+    "apps": [
+      {
+        "id": 1612939275,
+        "name": "VK Звонки",
+        "artworkID": -1612939275
+      }
+    ],
+    "artworkID": -1612939275
+  },
+  {
+    "title": "GTA: San Andreas",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 763692274,
+        "name": "GTA: San Andreas",
+        "bundleID": "com.rockstargames.gta3sa",
+        "artworkID": -763692274
+      }
+    ],
+    "category": "games",
+    "artworkID": -763692274
+  },
+  {
+    "title": "Asphalt 8: Airborne",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 610391947,
+        "name": "Asphalt 8: Airborne",
+        "bundleID": "com.gameloft.asphalt8",
+        "artworkID": -610391947
+      }
+    ],
+    "category": "games",
+    "artworkID": -610391947
+  },
+  {
+    "title": "World of Warships Blitz",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1205558961,
+        "name": "World of Warships Blitz",
+        "bundleID": "net.wargaming.wowsblitz",
+        "artworkID": -1205558961
+      }
+    ],
+    "category": "games",
+    "artworkID": -1205558961
+  },
+  {
+    "title": "Pokémon GO",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1094591345,
+        "name": "Pokémon GO",
+        "bundleID": "com.nianticlabs.pokemongo",
+        "artworkID": -1094591345
+      }
+    ],
+    "category": "games",
+    "artworkID": -1094591345
+  },
+  {
+    "title": "The Sims FreePlay",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 466965151,
+        "name": "The Sims FreePlay",
+        "bundleID": "com.ea.sims3deluxe.ipad.inc",
+        "artworkID": -466965151
+      }
+    ],
+    "category": "games",
+    "artworkID": -466965151
+  },
+  {
+    "title": "Bad Piggies",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 533451786,
+        "name": "Bad Piggies",
+        "bundleID": "com.rovio.BadPiggies",
+        "artworkID": -533451786
+      }
+    ],
+    "category": "games",
+    "artworkID": -533451786
+  },
+  {
+    "title": "Drive Ahead!",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 964436963,
+        "name": "Drive Ahead! Fun Car Battles",
+        "bundleID": "com.dodreams.crashonwheels",
+        "artworkID": -964436963
+      }
+    ],
+    "category": "games",
+    "artworkID": -964436963
+  },
+  {
+    "title": "Barbie Dreamhouse Adventures",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1296796112,
+        "name": "Barbie Dreamhouse Adventures",
+        "bundleID": "com.budgestudios.BarbieDreamhouse",
+        "artworkID": -1296796112
+      }
+    ],
+    "category": "games",
+    "artworkID": -1296796112
+  },
+  {
+    "title": "Sonic Dash",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 582654048,
+        "name": "Sonic Dash Run",
+        "bundleID": "com.sega.sonicdash",
+        "artworkID": -582654048
+      }
+    ],
+    "category": "games",
+    "artworkID": -582654048
+  },
+  {
+    "title": "Top War",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1479198816,
+        "name": "Top War: Battle Game",
+        "bundleID": "com.rivergame.worldbattleGlobal",
+        "artworkID": -1479198816
+      }
+    ],
+    "category": "games",
+    "artworkID": -1479198816
+  },
+  {
+    "title": "INSIDE",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1201642309,
+        "name": "Playdead's INSIDE",
+        "bundleID": "com.playdeadgames.inside.ios",
+        "artworkID": -1201642309
+      }
+    ],
+    "category": "games",
+    "artworkID": -1201642309
+  },
+  {
+    "title": "MONOPOLY GO!",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1621328561,
+        "name": "MONOPOLY GO!",
+        "bundleID": "com.scopely.monopolygo",
+        "artworkID": -1621328561
+      }
+    ],
+    "category": "games",
+    "artworkID": -1621328561
+  },
+  {
+    "title": "Erudite",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1506496657,
+        "name": "Erudite Trivia: Spin the Brain",
+        "bundleID": "com.Mioris.Erudite",
+        "artworkID": -1506496657
+      }
+    ],
+    "category": "games",
+    "artworkID": -1506496657
+  },
+  {
+    "title": "Airplane Chefs",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1222489978,
+        "name": "Airplane Chefs - Cooking Game",
+        "bundleID": "com.nordcurrent.flyingfever",
+        "artworkID": -1222489978
+      }
+    ],
+    "category": "games",
+    "artworkID": -1222489978
+  },
+  {
+    "title": "Whiteout Survival",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 6443575749,
+        "name": "Whiteout Survival",
+        "bundleID": "com.gof.global",
+        "artworkID": -6443575749
+      }
+    ],
+    "category": "games",
+    "artworkID": -6443575749
+  },
+  {
+    "title": "Hunter Assassin",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1479587574,
+        "name": "Hunter Assassin",
+        "bundleID": "com.rubygames.assassin",
+        "artworkID": -1479587574
+      }
+    ],
+    "category": "games",
+    "artworkID": -1479587574
+  },
+  {
+    "title": "Nitro Nation",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 985158853,
+        "name": "Nitro Nation: Drag Racing",
+        "bundleID": "com.creativemobile.nno",
+        "artworkID": -985158853
+      }
+    ],
+    "category": "games",
+    "artworkID": -985158853
+  },
+  {
+    "title": "Kingshot",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 6739554056,
+        "name": "Kingshot",
+        "bundleID": "com.run.tower.defense",
+        "artworkID": -6739554056
+      }
+    ],
+    "category": "games",
+    "artworkID": -6739554056
+  },
+  {
+    "title": "Marvel Contest of Champions",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 896112560,
+        "name": "Marvel Contest of Champions",
+        "bundleID": "com.kabam.marvelbattle",
+        "artworkID": -896112560
+      }
+    ],
+    "category": "games",
+    "artworkID": -896112560
+  },
+  {
+    "title": "Fallout Shelter",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 991153141,
+        "name": "Fallout Shelter",
+        "bundleID": "com.bethsoft.falloutshelter",
+        "artworkID": -991153141
+      }
+    ],
+    "category": "games",
+    "artworkID": -991153141
+  },
+  {
+    "title": "RAID: Shadow Legends",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1371565796,
+        "name": "RAID: Shadow Legends",
+        "bundleID": "com.plarium.raidlegends",
+        "artworkID": -1371565796
+      }
+    ],
+    "category": "games",
+    "artworkID": -1371565796
+  },
+  {
+    "title": "Sonic Boom Dash",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 968744559,
+        "name": "Sonic Boom Dash",
+        "bundleID": "com.sega.sonicboom",
+        "artworkID": -968744559
+      }
+    ],
+    "category": "games",
+    "artworkID": -968744559
+  },
+  {
+    "title": "Pocket Styler",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1480191929,
+        "name": "Pocket Styler: Dress Up Game",
+        "bundleID": "com.nordcurrent.fashion",
+        "artworkID": -1480191929
+      }
+    ],
+    "category": "games",
+    "artworkID": -1480191929
+  },
+  {
+    "title": "Oh God!",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1540979366,
+        "name": "Oh God!",
+        "bundleID": "com.kad.ohgod",
+        "artworkID": -1540979366
+      }
+    ],
+    "category": "games",
+    "artworkID": -1540979366
+  },
+  {
+    "title": "PAW Patrol Rescue World",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1551375407,
+        "name": "PAW Patrol Rescue World",
+        "bundleID": "com.budgestudios.PawPatrolRescueWorld",
+        "artworkID": -1551375407
+      }
+    ],
+    "category": "games",
+    "artworkID": -1551375407
+  },
+  {
+    "title": "Arena Breakout",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1560765304,
+        "name": "Arena Breakout: Realistic FPS",
+        "bundleID": "com.proximabeta.mf.uamo",
+        "artworkID": -1560765304
+      }
+    ],
+    "category": "games",
+    "artworkID": -1560765304
+  },
+  {
+    "title": "Prime Video",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 545519333,
+        "name": "Prime Video",
+        "bundleID": "com.amazon.aiv.AIVApp",
+        "artworkID": -545519333
+      }
+    ],
+    "category": "streaming",
+    "artworkID": -545519333
+  },
+  {
+    "title": "Deezer",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 292738169,
+        "name": "Deezer",
+        "bundleID": "com.deezer.Deezer",
+        "artworkID": -292738169
+      }
+    ],
+    "category": "streaming",
+    "artworkID": -292738169
+  },
+  {
+    "title": "Audible",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 379693831,
+        "name": "Audible",
+        "bundleID": "com.audible.iphone",
+        "artworkID": -379693831
+      }
+    ],
+    "category": "streaming",
+    "artworkID": -379693831
+  },
+  {
+    "title": "Kindle",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 302584613,
+        "name": "Kindle",
+        "bundleID": "com.amazon.Lassen",
+        "artworkID": -302584613
+      }
+    ],
+    "category": "streaming",
+    "artworkID": -302584613
+  },
+  {
+    "title": "DramaWave",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 6670430706,
+        "name": "DramaWave - Dramas & Reels",
+        "bundleID": "com.dramabuzz.app",
+        "artworkID": -6670430706
+      }
+    ],
+    "category": "streaming",
+    "artworkID": -6670430706
+  },
+  {
+    "title": "Bookmate",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 386177450,
+        "name": "Bookmate. Listen & read books",
+        "bundleID": "ru.bookmate.reader",
+        "artworkID": -386177450
+      }
+    ],
+    "category": "streaming",
+    "artworkID": -386177450
+  },
+  {
+    "title": "Joom",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1117424833,
+        "name": "Joom. Shopping for every day.",
+        "bundleID": "com.joom.joom",
+        "artworkID": -1117424833
+      }
+    ],
+    "category": "marketplace",
+    "artworkID": -1117424833
+  },
+  {
+    "title": "IKEA",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1452164827,
+        "name": "IKEA",
+        "bundleID": "com.ingka.ikea.app",
+        "artworkID": -1452164827
+      }
+    ],
+    "category": "marketplace",
+    "artworkID": -1452164827
+  },
+  {
+    "title": "Nike",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1095459556,
+        "name": "Nike: Engineered for Athletes",
+        "bundleID": "com.nike.omega",
+        "artworkID": -1095459556
+      }
+    ],
+    "category": "marketplace",
+    "artworkID": -1095459556
+  },
+  {
+    "title": "Wish",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 530621395,
+        "name": "Wish: Shop and Save",
+        "bundleID": "com.contextlogic.Wish",
+        "artworkID": -530621395
+      }
+    ],
+    "category": "marketplace",
+    "artworkID": -530621395
+  },
+  {
+    "title": "Amazon",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 297606951,
+        "name": "Amazon Shopping",
+        "bundleID": "com.amazon.Amazon",
+        "artworkID": -297606951
+      }
+    ],
+    "category": "marketplace",
+    "artworkID": -297606951
+  },
+  {
+    "title": "Movavi",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1226251139,
+        "name": "Movavi - Video & Reels Editor",
+        "bundleID": "com.movavi.clips",
+        "artworkID": -1226251139
+      }
+    ],
+    "category": "other",
+    "artworkID": -1226251139
+  },
+  {
+    "title": "amma",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 990178211,
+        "name": "amma: Pregnancy & Baby Tracker",
+        "bundleID": "ru.medkrug.kbrapp",
+        "artworkID": -990178211
+      }
+    ],
+    "category": "other",
+    "artworkID": -990178211
+  },
+  {
+    "title": "HP",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 469284907,
+        "name": "HP",
+        "bundleID": "com.hp.printer.control",
+        "artworkID": -469284907
+      }
+    ],
+    "category": "other",
+    "artworkID": -469284907
+  },
+  {
+    "title": "adidas Running",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 336599882,
+        "name": "adidas Running: Run tracker",
+        "bundleID": "at.runtastic.gpssportapp",
+        "artworkID": -336599882
+      }
+    ],
+    "category": "other",
+    "artworkID": -336599882
+  },
+  {
+    "title": "Gett",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 449655162,
+        "name": "Gett: Book black taxis",
+        "bundleID": "gettaxi.co.uk",
+        "artworkID": -449655162
+      }
+    ],
+    "category": "other",
+    "artworkID": -449655162
+  },
+  {
+    "title": "Nike Run Club",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 387771637,
+        "name": "Nike Run Club: Running Coach",
+        "bundleID": "com.nike.nikeplus-gps",
+        "artworkID": -387771637
+      }
+    ],
+    "category": "other",
+    "artworkID": -387771637
+  },
+  {
+    "title": "Baby+",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 1093774002,
+        "name": "Baby + | Your Baby Tracker",
+        "bundleID": "com.hp.babylite",
+        "artworkID": -1093774002
+      }
+    ],
+    "category": "other",
+    "artworkID": -1093774002
+  },
+  {
+    "title": "Fing",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 430921107,
+        "name": "Fing - Network Scanner",
+        "bundleID": "overlook.fing",
+        "artworkID": -430921107
+      }
+    ],
+    "category": "other",
+    "artworkID": -430921107
+  },
+  {
+    "title": "Yokee Karaoke",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 547109049,
+        "name": "Yokee Karaoke – Start Singing",
+        "bundleID": "tv.yokee.karaoke",
+        "artworkID": -547109049
+      }
+    ],
+    "category": "other",
+    "artworkID": -547109049
+  },
+  {
+    "title": "Открытие",
+    "category": "banks",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 909649844,
+        "name": "Банк Открытие",
+        "artworkID": -909649844
+      }
+    ],
+    "artworkID": -909649844
+  },
+  {
+    "title": "Почта Банк",
+    "category": "banks",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 979116495,
+        "name": "Почта Банк",
+        "artworkID": -979116495
+      }
+    ],
+    "artworkID": -979116495
+  },
+  {
+    "title": "РНКБ",
+    "category": "banks",
+    "aliases": [
+      "Российский национальный коммерческий банк"
+    ],
+    "apps": [
+      {
+        "id": 1397172575,
+        "name": "Мобильный офис 24/7",
+        "aliases": [
+          "РНКБ 24/7"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Русский Стандарт",
+    "category": "banks",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 523105309,
+        "name": "Русский Стандарт (RSB Mobile)",
+        "artworkID": -523105309
+      }
+    ],
+    "artworkID": -523105309
+  },
+  {
+    "title": "УБРиР",
+    "category": "banks",
+    "aliases": [],
+    "apps": [
+      {
+        "id": 787144251,
+        "name": "UBRR Mobile Bank",
+        "artworkID": -787144251
+      }
+    ],
+    "artworkID": -787144251
+  },
+  {
+    "title": "Яндекс Банк",
+    "category": "finance",
+    "aliases": [
+      "Яндекс Пэй",
+      "Yandex Pay"
+    ],
+    "apps": [
+      {
+        "id": 1634422317,
+        "name": "Яндекс Пэй / Карта Плюса",
+        "aliases": [
+          "Яндекс Пэй",
+          "Карта Плюса"
+        ],
+        "artworkID": -1634422317
+      }
+    ],
+    "artworkID": -1634422317
+  }
+]

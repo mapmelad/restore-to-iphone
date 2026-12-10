@@ -1,0 +1,633 @@
+import AppKit
+import SwiftUI
+
+@main
+struct RestoreToiPhone: App {
+    @StateObject private var model = RestoreModel()
+
+    var body: some Scene {
+        WindowGroup("Вернуть на iPhone") {
+            RestoreView(model: model)
+                .frame(minWidth: 850, minHeight: 610)
+                .task { await model.monitor() }
+        }
+        .defaultSize(width: 980, height: 680)
+        .windowToolbarStyle(.unifiedCompact)
+    }
+}
+
+private struct RestoreView: View {
+    enum Source: String, CaseIterable {
+        case catalog = "Каталог"
+        case address = "Ссылка или ID"
+
+        var icon: String { self == .catalog ? "square.grid.2x2" : "link" }
+    }
+
+    @ObservedObject var model: RestoreModel
+    @State private var source = Source.catalog
+    @State private var expandedGroups: [String: Bool] = [:]
+    @State private var categoryFilter: CatalogCategory?
+    @FocusState private var addressFocused: Bool
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Namespace private var sourceSelection
+
+    private var accent: Color {
+        colorScheme == .dark ? Color(red: 0.43, green: 0.85, blue: 0.75)
+                             : Color(red: 0.02, green: 0.41, blue: 0.35)
+    }
+    private var isBusy: Bool { model.stage != nil }
+    private var cardFill: Color {
+        colorScheme == .dark ? .white.opacity(0.048) : .white.opacity(0.72)
+    }
+    private var separator: Color {
+        colorScheme == .dark ? .white.opacity(0.1) : .black.opacity(0.085)
+    }
+
+    var body: some View {
+        HStack(spacing: 0) {
+            sidebar.frame(width: 222)
+            Divider()
+            VStack(alignment: .leading, spacing: 16) {
+                header
+                sourceSwitcher
+                sourcePanel
+                if let package = model.package { packagePanel(package) }
+                if let stage = model.stage {
+                    HStack(spacing: 10) {
+                        ProgressView().controlSize(.small)
+                        Text(stage.rawValue).font(.system(size: 12, weight: .medium))
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(12)
+                    .background(cardFill, in: RoundedRectangle(cornerRadius: 10))
+                    .accessibilityElement(children: .combine)
+                }
+                if let notice = model.notice { status(notice) }
+            }
+            .padding(.horizontal, 34)
+            .padding(.vertical, 24)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .background {
+                ZStack(alignment: .topTrailing) {
+                    Color(nsColor: .windowBackgroundColor)
+                    RadialGradient(colors: [accent.opacity(colorScheme == .dark ? 0.14 : 0.09), .clear],
+                                   center: .topTrailing, startRadius: 2, endRadius: 455)
+                }
+            }
+        }
+        .tint(accent)
+    }
+
+    private var sidebar: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 10) {
+                Image(systemName: "arrow.down.app")
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(accent)
+                    .frame(width: 36, height: 36)
+                    .background(accent.opacity(0.13), in: RoundedRectangle(cornerRadius: 11))
+                    .accessibilityHidden(true)
+                Text("Восстановление")
+                    .font(.system(size: 14, weight: .semibold))
+            }
+            .padding(.bottom, 8)
+
+            accountCard
+            deviceCard
+            Spacer(minLength: 0)
+        }
+        .padding(16)
+        .padding(.top, 8)
+        .frame(maxHeight: .infinity, alignment: .topLeading)
+        .background {
+            Rectangle().fill(.regularMaterial)
+            accent.opacity(colorScheme == .dark ? 0.045 : 0.025)
+        }
+    }
+
+    private var accountCard: some View {
+        VStack(alignment: .leading, spacing: 9) {
+            HStack {
+                sidebarTitle("Аккаунт Apple", icon: "person.crop.circle")
+                Spacer(minLength: 4)
+                if model.account != nil {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundStyle(accent)
+                        .accessibilityLabel("Вход выполнен")
+                }
+            }
+            if let account = model.account {
+                Text(account)
+                    .font(.system(size: 12, weight: .medium))
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                    .help(account)
+            } else {
+                Text("Вход не выполнен")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+            }
+            Button(model.waitingForLogin ? "Проверить вход" : model.account == nil ? "Войти…" : "Сменить аккаунт…") {
+                if model.waitingForLogin { Task { await model.refresh() } } else { model.signIn() }
+            }
+            .controlSize(.small)
+            .disabled(isBusy)
+        }
+        .padding(12)
+        .modifier(Surface(fill: cardFill, border: separator, radius: 13))
+    }
+
+    private var deviceCard: some View {
+        VStack(alignment: .leading, spacing: 9) {
+            HStack {
+                sidebarTitle("iPhone по USB", icon: "cable.connector")
+                Spacer(minLength: 4)
+                Button { Task { await model.refresh() } } label: {
+                    Image(systemName: "arrow.clockwise")
+                        .frame(width: 22, height: 22)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.borderless)
+                .help("Обновить список iPhone и состояние входа")
+                .accessibilityLabel("Обновить подключение")
+                .disabled(isBusy)
+            }
+            if model.phones.isEmpty {
+                Text(model.deviceError ?? "Подключи iPhone кабелем и подтверди доверие к Mac.")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Picker("iPhone для установки", selection: $model.selectedPhoneID) {
+                    Text("Выбери iPhone").tag(String?.none)
+                    ForEach(model.phones) { phone in
+                        let hasSameName = model.phones.contains { $0.id != phone.id && $0.title == phone.title }
+                        Text(hasSameName ? "\(phone.title) · \(phone.id.suffix(4))" : phone.title)
+                            .tag(Optional(phone.id))
+                    }
+                }
+                .labelsHidden()
+                .tint(nil)
+                .disabled(isBusy)
+                if let phone = model.selectedPhone {
+                    Label {
+                        Text(phone.subtitle)
+                            .foregroundStyle(.secondary)
+                    } icon: {
+                        Image(systemName: "circle.fill")
+                            .font(.system(size: 6))
+                            .foregroundStyle(accent)
+                    }
+                    .font(.system(size: 11))
+                }
+            }
+        }
+        .padding(12)
+        .modifier(Surface(fill: cardFill, border: separator, radius: 13))
+    }
+
+    private func sidebarTitle(_ title: String, icon: String) -> some View {
+        Label(title, systemImage: icon)
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(.secondary)
+    }
+
+    private var sourceSwitcher: some View {
+        HStack(spacing: 3) {
+            ForEach(Source.allCases, id: \.self) { item in
+                Button {
+                    if reduceMotion {
+                        source = item
+                    } else {
+                        withAnimation(.smooth(duration: 0.26)) { source = item }
+                    }
+                } label: {
+                    Label(item.rawValue, systemImage: item.icon)
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(source == item ? accent : .secondary)
+                        .padding(.horizontal, 14)
+                        .frame(height: 34)
+                        .background {
+                            if source == item {
+                                RoundedRectangle(cornerRadius: 9)
+                                    .fill(accent.opacity(0.13))
+                                    .matchedGeometryEffect(id: "source", in: sourceSelection)
+                            }
+                        }
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(source == item ? .isSelected : [])
+            }
+        }
+        .padding(4)
+        .background(.primary.opacity(0.035), in: RoundedRectangle(cornerRadius: 13))
+        .overlay {
+            RoundedRectangle(cornerRadius: 13).strokeBorder(separator).allowsHitTesting(false)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Источник приложения")
+        .disabled(isBusy)
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Вернуть на iPhone")
+                .font(.system(size: 36, weight: .bold))
+                .tracking(-1.25)
+                .accessibilityAddTraits(.isHeader)
+            Text("Найди удалённое приложение и установи оригинальный IPA по USB.")
+                .font(.system(size: 14))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var sourcePanel: some View {
+        VStack(alignment: .leading, spacing: 17) {
+            if source == .address {
+                addressInput
+            } else {
+                catalogPanel
+            }
+        }
+        .padding(22)
+        .frame(maxWidth: .infinity, maxHeight: source == .catalog ? .infinity : nil, alignment: .topLeading)
+        .modifier(Surface(fill: cardFill, border: separator, radius: 17))
+    }
+
+    private var addressInput: some View {
+        VStack(alignment: .leading, spacing: 13) {
+            Text("App Store ID или ссылка")
+                .font(.system(size: 13, weight: .semibold))
+            HStack(spacing: 9) {
+                TextField("https://apps.apple.com/…/id417281773", text: $model.input)
+                    .textFieldStyle(.plain)
+                    .focused($addressFocused)
+                    .padding(.horizontal, 12)
+                    .frame(height: 36)
+                    .modifier(Surface(fill: .primary.opacity(0.04),
+                                      border: addressFocused ? accent.opacity(0.75) : separator, radius: 9))
+                    .accessibilityLabel("App Store ID или ссылка")
+                Button {
+                    if let value = NSPasteboard.general.string(forType: .string) { model.input = value }
+                } label: {
+                    Image(systemName: "clipboard")
+                }
+                .controlSize(.large)
+                .help("Вставить ссылку или ID")
+                .accessibilityLabel("Вставить из буфера обмена")
+            }
+            .disabled(isBusy)
+            if !model.input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && model.appID == nil {
+                Text("Введи числовой ID или ссылку apps.apple.com.")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+            }
+            Text("Доступная сборка подбирается автоматически.")
+                .font(.system(size: 12))
+                .foregroundStyle(.secondary)
+            HStack {
+                Button("Скачать IPA", systemImage: "arrow.down") { Task { await model.download() } }
+                    .buttonStyle(PrimaryActionStyle(accent: accent))
+                    .disabled(!model.canDownload)
+                if model.account == nil {
+                    Text("Сначала войди в аккаунт слева.")
+                        .font(.system(size: 12))
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
+    private var catalogPanel: some View {
+        let groups = Catalog.groups.compactMap { group -> (group: CatalogGroup, apps: [CatalogApp])? in
+            guard categoryFilter == nil || group.category == categoryFilter else { return nil }
+            let apps = model.visibleApps(in: group)
+            return apps.isEmpty ? nil : (group, apps)
+        }
+
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 12) {
+                catalogSearch
+                Picker("Категория каталога", selection: $categoryFilter) {
+                    Text("Все категории").tag(nil as CatalogCategory?)
+                    ForEach(CatalogCategory.allCases, id: \.self) { Text($0.title).tag(Optional($0)) }
+                }
+                .labelsHidden()
+                .frame(width: 132)
+                .disabled(isBusy)
+                Picker("Фильтр каталога", selection: $model.catalogFilter) {
+                    ForEach(CatalogFilter.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                }
+                .labelsHidden()
+                .frame(width: 149)
+                .disabled(isBusy)
+            }
+            if model.catalogFilter == .available {
+                catalogScanStatus
+            }
+            if groups.isEmpty {
+                Text(catalogEmptyMessage)
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+                    .padding(.vertical, 8)
+                Spacer(minLength: 0)
+            } else {
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 0) {
+                        ForEach(CatalogCategory.allCases, id: \.self) { category in
+                            let section = groups.filter { $0.group.category == category }
+                            if let first = section.first {
+                                Text(category.title)
+                                    .font(.system(size: 12, weight: .semibold))
+                                    .foregroundStyle(.secondary)
+                                    .padding(.top, 8)
+                                    .padding(.bottom, 4)
+                                    .accessibilityAddTraits(.isHeader)
+                                ForEach(section, id: \.group.id) { result in
+                                    if result.group.id != first.group.id {
+                                        Divider().padding(.leading, 60)
+                                    }
+                                    if result.group.isGroup {
+                                        catalogGroup(result.group, showing: result.apps)
+                                    } else if let app = result.apps.first {
+                                        catalogRow(app, title: result.group.title)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                .frame(minHeight: 108, maxHeight: .infinity)
+                .id(categoryFilter)
+            }
+            if model.account == nil, model.catalogFilter == .all {
+                Text("Войди, чтобы проверить доступность для своего аккаунта.")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .onChange(of: model.query) { expandedGroups.removeAll() }
+        .onChange(of: categoryFilter) { expandedGroups.removeAll() }
+        .onChange(of: model.catalogFilter) { expandedGroups.removeAll() }
+        .task(id: [model.account ?? "", model.catalogFilter.rawValue,
+                   model.catalogFilter == .all ? model.query : ""]) {
+            await model.checkCatalog()
+        }
+    }
+
+    private var catalogSearch: some View {
+        HStack(spacing: 9) {
+            Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+            TextField("Поиск по названию приложения", text: $model.query)
+                .textFieldStyle(.plain)
+                .accessibilityLabel("Поиск приложений")
+                .disabled(isBusy)
+            if !model.query.isEmpty {
+                Button { model.query = "" } label: {
+                    Image(systemName: "xmark.circle.fill")
+                }
+                .buttonStyle(.borderless)
+                .foregroundStyle(.secondary)
+                .accessibilityLabel("Очистить поиск")
+                .disabled(isBusy)
+            }
+        }
+        .padding(.horizontal, 11)
+        .padding(.vertical, 9)
+        .background(.quaternary.opacity(0.55), in: RoundedRectangle(cornerRadius: 8))
+    }
+
+    @ViewBuilder private var catalogScanStatus: some View {
+        if model.account != nil {
+            HStack(spacing: 9) {
+                switch model.catalogScan {
+                case .idle: EmptyView()
+                case .running(let count):
+                    ProgressView(value: Double(count), total: Double(Catalog.apps.count))
+                        .frame(maxWidth: 75)
+                        .accessibilityHidden(true)
+                    Text("Проверено \(count) из \(Catalog.apps.count)")
+                case .complete:
+                    if model.unconfirmedCatalogCount > 0 {
+                        Text("Не удалось проверить \(model.unconfirmedCatalogCount) из \(Catalog.apps.count)")
+                    } else {
+                        Text("Проверены все выпуски")
+                    }
+                case .failed(let reason):
+                    Text(reason)
+                }
+                Spacer(minLength: 4)
+                Button(model.isScanningCatalog ? "Проверяю…" : "Проверить заново", systemImage: "arrow.clockwise") {
+                    model.scanCatalog(restart: true)
+                }
+                .controlSize(.small)
+                .disabled(model.isScanningCatalog || isBusy)
+            }
+            .font(.system(size: 12))
+            .foregroundStyle(.secondary)
+        }
+    }
+
+    private var catalogEmptyMessage: String {
+        if model.catalogFilter == .all {
+            if let categoryFilter { return "В категории «\(categoryFilter.title)» ничего не найдено." }
+            return "Приложения нет в каталоге. Исходную ссылку App Store можно открыть во вкладке «Ссылка или ID»."
+        }
+        if model.account == nil { return "Войди, чтобы проверить доступность для своего аккаунта." }
+        if model.isScanningCatalog { return "Подтверждённые выпуски появятся по мере проверки." }
+        if categoryFilter != nil || !model.query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return "Здесь пока нет подтверждённых выпусков."
+        }
+        return "Apple пока не подтвердила доступ ни к одному выпуску."
+    }
+
+    private func catalogGroup(_ group: CatalogGroup, showing apps: [CatalogApp]) -> some View {
+        let expanded = expandedGroups[group.id] ?? (model.catalogFilter == .available || !model.query.isEmpty)
+        return VStack(alignment: .leading, spacing: 0) {
+            Button {
+                expandedGroups[group.id] = !expanded
+            } label: {
+                HStack(spacing: 12) {
+                    CatalogArtwork(app: group.apps[0], size: 44, artworkID: group.artworkID)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(group.title).font(.system(size: 15, weight: .semibold))
+                        Text(apps.count == group.apps.count
+                             ? "Выпусков \(apps.count)" : "\(apps.count) из \(group.apps.count) выпусков")
+                            .font(.system(size: 12)).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Image(systemName: expanded ? "chevron.down" : "chevron.right")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(.secondary)
+                        .padding(.trailing, 12)
+                }
+                .padding(.vertical, 9)
+                .padding(.horizontal, 4)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityValue(expanded ? "Развёрнуто" : "Свёрнуто")
+            if expanded {
+                VStack(spacing: 0) {
+                    ForEach(apps) { app in catalogRow(app, nested: true) }
+                }
+                .padding(.leading, 20)
+                .padding(.bottom, 6)
+            }
+        }
+    }
+
+    private func catalogRow(_ app: CatalogApp, title: String? = nil, nested: Bool = false) -> some View {
+        let availability = model.availability[app.id]
+        return HStack(spacing: 12) {
+            CatalogArtwork(app: app, size: nested ? 36 : 44)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title ?? app.name)
+                    .font(.system(size: nested ? 13 : 15, weight: .semibold))
+                if let name = app.homeScreenName ?? (title != nil && title != app.name ? app.name : nil) {
+                    Text(name).font(.system(size: 11)).foregroundStyle(.secondary)
+                }
+                if let package = model.package, package.storeID == app.id {
+                    Text("Версия \(package.version)").font(.system(size: 11)).foregroundStyle(.secondary)
+                } else if let availability {
+                    availabilityLabel(availability)
+                } else {
+                    Text("Архивный выпуск").font(.system(size: 11)).foregroundStyle(.secondary)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if model.catalogFilter == .all, availability != .available, availability != .checking {
+                Button {
+                    Task { await model.check(app, retry: true) }
+                } label: {
+                    Image(systemName: "checkmark.shield")
+                }
+                .buttonStyle(.borderless)
+                .foregroundStyle(.secondary)
+                .help("Проверить доступ к выпуску в Apple")
+                .accessibilityLabel("Проверить \(app.name)")
+                .disabled(model.account == nil || model.isScanningCatalog || isBusy)
+            }
+            Button {
+                Task { await model.download(app) }
+            } label: {
+                Image(systemName: "arrow.down.to.line")
+                    .font(.system(size: 13, weight: .semibold))
+                    .frame(width: 27)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.small)
+            .help("Скачать оригинальный IPA")
+            .accessibilityLabel("Скачать IPA для \(app.name)")
+            .disabled(model.account == nil || isBusy || availability == .checking)
+        }
+        .padding(.horizontal, 4)
+        .padding(.vertical, nested ? 6 : 9)
+    }
+
+    @ViewBuilder private func availabilityLabel(_ availability: CatalogAvailability?) -> some View {
+        switch availability {
+        case .available: Label("Доступно", systemImage: "checkmark.circle.fill")
+            .foregroundStyle(colorScheme == .dark ? Color.green : Color(red: 0.09, green: 0.44, blue: 0.24))
+            .font(.system(size: 11, weight: .medium))
+            .help("Apple подтвердила доступ к сборке для этого аккаунта")
+        case .checking: Text("Проверяю…").font(.system(size: 11)).foregroundStyle(.secondary)
+        case .noLicense: Text("Нет лицензии").font(.system(size: 11)).foregroundStyle(.secondary)
+        case .unavailable: Text("Недоступно").font(.system(size: 11)).foregroundStyle(.secondary)
+        case .unknown: Text("Не проверено").font(.system(size: 11)).foregroundStyle(.secondary)
+        case nil: EmptyView()
+        }
+    }
+
+    private func packagePanel(_ package: IPA) -> some View {
+        HStack(spacing: 15) {
+            if let app = Catalog.apps.first(where: { $0.id == package.storeID }) {
+                CatalogArtwork(app: app, size: 50)
+            } else {
+                Image(systemName: "app.badge.checkmark")
+                    .font(.system(size: 25, weight: .medium))
+                    .foregroundStyle(accent)
+                    .frame(width: 50, height: 50)
+                    .background(accent.opacity(0.11), in: RoundedRectangle(cornerRadius: 12))
+                    .accessibilityHidden(true)
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                Text(package.name).font(.system(size: 17, weight: .semibold))
+                Text("Версия \(package.version)  ·  \(package.size)")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+                Button("Показать IPA в Finder") { model.revealPackage() }
+                    .buttonStyle(.link)
+                    .font(.system(size: 12))
+            }
+            Spacer()
+            Button("Установить на iPhone", systemImage: "arrow.down.to.line") {
+                Task { await model.install() }
+            }
+            .buttonStyle(PrimaryActionStyle(accent: accent))
+            .disabled(!model.canInstall)
+        }
+        .padding(17)
+        .modifier(Surface(fill: cardFill, border: separator, radius: 14))
+    }
+
+    @ViewBuilder private func status(_ notice: RestoreModel.Notice) -> some View {
+        let icon = switch notice.kind {
+        case .information: "info.circle.fill"
+        case .success: "checkmark.circle.fill"
+        case .error: "exclamationmark.circle.fill"
+        }
+        let color = switch notice.kind {
+        case .information: accent
+        case .success: Color.green
+        case .error: Color.orange
+        }
+        Label {
+            Text(notice.text)
+                .foregroundStyle(.primary)
+                .fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: icon).foregroundStyle(color)
+        }
+        .font(.system(size: 12))
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(color.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
+    }
+}
+
+private struct Surface: ViewModifier {
+    let fill: Color
+    let border: Color
+    let radius: CGFloat
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        content
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(fill, in: shape)
+            .overlay { shape.strokeBorder(border).allowsHitTesting(false) }
+    }
+}
+
+private struct PrimaryActionStyle: ButtonStyle {
+    let accent: Color
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 13, weight: .semibold))
+            .foregroundStyle(colorScheme == .dark ? Color.black.opacity(0.87) : .white)
+            .padding(.horizontal, 14)
+            .frame(minHeight: 34)
+            .background(accent.opacity(configuration.isPressed ? 0.78 : 1), in: RoundedRectangle(cornerRadius: 10))
+            .opacity(isEnabled ? 1 : 0.42)
+    }
+}
