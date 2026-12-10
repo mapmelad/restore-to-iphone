@@ -613,31 +613,27 @@ private struct RestoreView: View {
                             .help("Дата выхода в App Store · \(release.source.host() ?? release.source.absoluteString)")
                             .accessibilityLabel("Вышло \(release.label)")
                     }
-                    if let job {
-                        Text(job.state.label)
-                            .font(.system(size: 11, weight: .medium))
-                            .foregroundStyle(job.state == .installed ? Color.green : .secondary)
-                    } else if let package = model.package, package.storeID == app.id {
-                        Text("Версия \(package.version)").font(.system(size: 11)).foregroundStyle(.secondary)
-                    } else if let availability {
-                        availabilityLabel(availability)
-                    } else if app.release == nil {
-                        Text("Архивный выпуск").font(.system(size: 11)).foregroundStyle(.secondary)
-                    }
+                    availabilityLabel(availability)
+                }
+                if let job {
+                    Text(job.state.label)
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(job.state == .installed ? Color.green : .secondary)
+                } else if let package = model.package, package.storeID == app.id {
+                    Text("Версия \(package.version)").font(.system(size: 11)).foregroundStyle(.secondary)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            if model.catalogFilter == .all, availability != .available, availability != .checking {
-                Button {
+            if model.catalogFilter == .all {
+                Button("Проверить", systemImage: "checkmark.shield") {
                     Task { await model.check(app, retry: true) }
-                } label: {
-                    Image(systemName: "checkmark.shield")
                 }
-                .buttonStyle(.borderless)
-                .foregroundStyle(.secondary)
-                .help("Проверить доступ к выпуску в Apple")
-                .accessibilityLabel("Проверить \(app.name)")
-                .disabled(model.account == nil || model.isScanningCatalog || model.isQueueActive || isBusy)
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+                .fixedSize()
+                .help(model.account == nil ? "Войди в аккаунт Apple, чтобы проверить выпуск" : "Проверить, выдаёт ли Apple этот выпуск твоему аккаунту")
+                .accessibilityLabel("Проверить доступность \(app.name)")
+                .disabled(availability == .checking || model.account == nil || model.isScanningCatalog || model.isQueueActive || isBusy)
             }
             Button {
                 if phone != nil {
@@ -672,11 +668,17 @@ private struct RestoreView: View {
             .foregroundStyle(colorScheme == .dark ? Color.green : Color(red: 0.09, green: 0.44, blue: 0.24))
             .font(.system(size: 11, weight: .medium))
             .help("Apple подтвердила доступ к сборке для этого аккаунта")
-        case .checking: Text("Проверяю…").font(.system(size: 11)).foregroundStyle(.secondary)
+        case .checking:
+            HStack(spacing: 5) {
+                ProgressView().controlSize(.mini).accessibilityHidden(true)
+                Text("Проверяю…")
+            }
+            .font(.system(size: 11))
+            .foregroundStyle(.secondary)
         case .noLicense: Text("Нет лицензии").font(.system(size: 11)).foregroundStyle(.secondary)
         case .unavailable: Text("Недоступно").font(.system(size: 11)).foregroundStyle(.secondary)
-        case .unknown: Text("Не проверено").font(.system(size: 11)).foregroundStyle(.secondary)
-        case nil: EmptyView()
+        case .unknown: Text("Не удалось проверить").font(.system(size: 11)).foregroundStyle(.secondary)
+        case nil: Text("Не проверено").font(.system(size: 11)).foregroundStyle(.secondary)
         }
     }
 
