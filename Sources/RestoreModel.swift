@@ -28,7 +28,9 @@ final class RestoreModel: ObservableObject {
     @Published private(set) var package: IPA?
     @Published private(set) var stage: Stage?
     @Published private(set) var notice: Notice?
-    @Published private(set) var waitingForLogin = false
+    @Published private(set) var isManagingAccount = false
+    @Published private(set) var accountError: String?
+    @Published private(set) var queue: [InstallJob] = []
     @Published private(set) var deviceError: String?
     @Published private(set) var availability: [Int64: CatalogAvailability] = [:]
     @Published private(set) var catalogScan = CatalogScan.idle
@@ -45,16 +47,16 @@ final class RestoreModel: ObservableObject {
     }
 
     private var packageAccount: String?
-    private var previousAccount: String?
     private var refreshing = false
-    private var loginDeadline: Date?
+    private var installTask: Task<Void, Never>?
     private var scanTask: Task<Void, Never>?
     private var accountRevision = 0
 
     var selectedPhone: Phone? { phones.first { $0.id == selectedPhoneID } }
     var appID: Int64? { AppTools.storeID(input) }
-    var canDownload: Bool { account != nil && appID != nil && stage == nil }
-    var canInstall: Bool { account != nil && package != nil && selectedPhone != nil && stage == nil }
+    var canDownload: Bool { account != nil && appID != nil && stage == nil && !isManagingAccount && !isQueueActive }
+    var canInstall: Bool { account != nil && package != nil && selectedPhone != nil && stage == nil && !isManagingAccount && !isQueueActive }
+    var isQueueActive: Bool { queue.contains { $0.state.isActive } }
     var isScanningCatalog: Bool {
         if case .running = catalogScan { return true }
         return false
@@ -75,11 +77,7 @@ final class RestoreModel: ObservableObject {
         while !Task.isCancelled {
             do { try await Task.sleep(for: .seconds(5)) }
             catch { return }
-            if let loginDeadline, Date() > loginDeadline {
-                waitingForLogin = false
-                self.loginDeadline = nil
-            }
-            if stage == nil { await refreshConnection(checkAccount: waitingForLogin) }
+            if stage == nil { await refreshConnection(checkAccount: false) }
         }
     }
 
@@ -91,17 +89,19 @@ final class RestoreModel: ObservableObject {
         guard !refreshing else { return }
         refreshing = true
         defer { refreshing = false }
-        if checkAccount {
+        if checkAccount && !isManagingAccount && !isQueueActive {
+            let revision = accountRevision
             do {
                 let updated = try await AppTools.account()
-                setAccount(updated)
-                if updated != nil && (explicit || updated != previousAccount) {
-                    if waitingForLogin { notice = Notice(text: "Вход в Apple Account подтверждён.", kind: .success) }
-                    waitingForLogin = false
-                    loginDeadline = nil
+                if revision == accountRevision && !isManagingAccount && !isQueueActive {
+                    accountError = nil
+                    setAccount(updated)
                 }
             } catch {
-                if explicit { notice = Notice(text: error.localizedDescription, kind: .error) }
+                if revision == accountRevision && !isManagingAccount {
+                    accountError = error.localizedDescription
+                    if explicit { notice = Notice(text: error.localizedDescription, kind: .error) }
+                }
             }
         }
         do {
@@ -127,18 +127,38 @@ final class RestoreModel: ObservableObject {
         availability = [:]
         package = nil
         packageAccount = nil
+        queue.removeAll()
         account = updated
     }
 
-    func signIn() {
+    func beginSignIn() -> Bool {
+        guard stage == nil, !isQueueActive, !isManagingAccount else { return false }
+        isManagingAccount = true
+        return true
+    }
+
+    func finishSignIn(_ email: String) {
+        accountError = nil
+        setAccount(email)
+        notice = Notice(text: "Вход в аккаунт Apple подтверждён.", kind: .success)
+    }
+
+    func closeSignIn() {
+        isManagingAccount = false
+    }
+
+    func signOut() async {
+        guard account != nil, beginSignIn() else { return }
+        defer { closeSignIn() }
         do {
-            try AppTools.openLogin()
-            previousAccount = account
-            waitingForLogin = true
-            loginDeadline = Date().addingTimeInterval(300)
-            notice = Notice(text: "Заверши вход в Терминале. Если аккаунт тот же, обнови статус после входа.", kind: .information)
+            try await AppTools.signOut()
+            accountError = nil
+            setAccount(nil)
+            notice = Notice(text: "Данные входа удалены из Связки ключей.", kind: .success)
         } catch {
-            notice = Notice(text: error.localizedDescription, kind: .error)
+            let message = error.localizedDescription
+            do { setAccount(try await AppTools.account()) } catch { }
+            notice = Notice(text: message, kind: .error)
         }
     }
 
@@ -148,7 +168,7 @@ final class RestoreModel: ObservableObject {
             return
         }
         let original = query
-        guard let account else { return }
+        guard let account, !isManagingAccount, !isQueueActive else { return }
         do { try await Task.sleep(for: .milliseconds(350)) }
         catch { return }
         for app in Catalog.results(query: original).prefix(2) {
@@ -158,7 +178,7 @@ final class RestoreModel: ObservableObject {
     }
 
     func scanCatalog(restart: Bool = false) {
-        guard account != nil, scanTask == nil, stage == nil else { return }
+        guard account != nil, scanTask == nil, stage == nil, !isManagingAccount else { return }
         if case .complete = catalogScan, !restart { return }
         let revision = accountRevision
         catalogScan = .running(0)
@@ -167,9 +187,9 @@ final class RestoreModel: ObservableObject {
                 if revision == accountRevision { scanTask = nil }
             }
             do {
-                try await ensureAccount()
+                try await ensureScanAccount()
                 for (index, app) in Catalog.scanOrder.enumerated() {
-                    while stage != nil || availability[app.id] == .checking {
+                    while stage != nil || isQueueActive || isManagingAccount || availability[app.id] == .checking {
                         try await Task.sleep(for: .milliseconds(200))
                     }
                     try Task.checkCancellation()
@@ -178,7 +198,7 @@ final class RestoreModel: ObservableObject {
                     guard revision == accountRevision, !Task.isCancelled else { return }
                     catalogScan = .running(index + 1)
                 }
-                try await ensureAccount()
+                try await ensureScanAccount()
                 guard revision == accountRevision, !Task.isCancelled else { return }
                 catalogScan = .complete
             } catch {
@@ -190,7 +210,7 @@ final class RestoreModel: ObservableObject {
     }
 
     func check(_ app: CatalogApp, retry: Bool = false) async {
-        guard account != nil, !Task.isCancelled, stage == nil else { return }
+        guard account != nil, !Task.isCancelled, stage == nil, !isManagingAccount, !isQueueActive else { return }
         let previous = availability[app.id]
         guard previous != .checking, previous == nil || retry else { return }
         let revision = accountRevision
@@ -242,24 +262,100 @@ final class RestoreModel: ObservableObject {
             guard packageAccount == account else {
                 throw RestoreError("Этот IPA загружен под другим аккаунтом. Скачай его заново.")
             }
-            let before = try await AppTools.installed(on: phone)
-            if let existing = before.first(where: { $0.bundleID == package.bundleID && $0.isReady }),
-               matches(existing, package: package) {
-                notice = Notice(text: "\(package.name) \(package.version) уже установлен на \(phone.title).", kind: .success)
-                return
-            }
-            try await AppTools.install(package, on: phone)
-            stage = .verify
-            for attempt in 0..<4 {
-                if attempt > 0 { try await Task.sleep(for: .seconds(2)) }
-                if let apps = try? await AppTools.installed(on: phone),
-                   apps.contains(where: { $0.bundleID == package.bundleID && $0.isReady && matches($0, package: package) }) {
-                    notice = Notice(text: "\(package.name) \(package.version) установлен на \(phone.title).", kind: .success)
-                    return
+            let message = try await installVerified(package, on: phone) { stage = .verify }
+            notice = Notice(text: message, kind: .success)
+        } catch { notice = Notice(text: error.localizedDescription, kind: .error) }
+    }
+
+    func enqueue(_ app: CatalogApp) {
+        guard let phone = selectedPhone, account != nil, stage == nil, !isManagingAccount,
+              queueItem(for: app)?.state.isActive != true else { return }
+        if let prior = queueItem(for: app) {
+            retry(prior)
+            return
+        }
+        queue.append(InstallJob(app: app, phone: phone))
+        startInstallQueue()
+    }
+
+    func queueItem(for app: CatalogApp) -> InstallJob? {
+        queue.last { $0.app.id == app.id && $0.phone.id == selectedPhoneID }
+    }
+
+    func retry(_ job: InstallJob) {
+        guard account != nil, stage == nil, !isManagingAccount,
+              let index = queue.firstIndex(where: { $0.id == job.id }),
+              case .failed = queue[index].state else { return }
+        queue[index].state = .queued
+        startInstallQueue()
+    }
+
+    func removeQueued(_ job: InstallJob) {
+        queue.removeAll { $0.id == job.id && $0.state == .queued }
+    }
+
+    func clearFinishedJobs() {
+        queue.removeAll { !$0.state.isActive }
+    }
+
+    private func startInstallQueue() {
+        guard installTask == nil else { return }
+        installTask = Task { await processInstallQueue() }
+    }
+
+    private func processInstallQueue() async {
+        defer { installTask = nil }
+        while let job = queue.first(where: { $0.state == .queued }) {
+            do {
+                updateJob(job.id, state: job.package == nil ? .downloading : .installing)
+                try await ensureAccount()
+                guard phones.contains(where: { $0.id == job.phone.id }) else {
+                    throw RestoreError("Подключи \(job.phone.title) и повтори установку.")
+                }
+                let revision = accountRevision
+                let downloaded: IPA
+                if let cached = job.package, FileManager.default.fileExists(atPath: cached.url.path) {
+                    downloaded = cached
+                } else {
+                    downloaded = try await AppTools.download(id: job.app.id, app: job.app)
+                }
+                guard revision == accountRevision else { return }
+                availability[job.app.id] = .available
+                updateJob(job.id, state: .installing, package: downloaded)
+                _ = try await installVerified(downloaded, on: job.phone)
+                updateJob(job.id, state: .installed)
+            } catch {
+                if queue.contains(where: { $0.id == job.id }) {
+                    updateJob(job.id, state: .failed(error.localizedDescription))
+                } else {
+                    notice = Notice(text: error.localizedDescription, kind: .error)
                 }
             }
-            throw RestoreError("Телефон принял IPA, но установленная версия пока не появилась в списке iOS.")
-        } catch { notice = Notice(text: error.localizedDescription, kind: .error) }
+        }
+    }
+
+    private func updateJob(_ id: UUID, state: InstallJob.State, package: IPA? = nil) {
+        guard let index = queue.firstIndex(where: { $0.id == id }) else { return }
+        if let package { queue[index].package = package }
+        queue[index].state = state
+    }
+
+    private func installVerified(_ package: IPA, on phone: Phone, onVerify: () -> Void = {}) async throws -> String {
+        let before = try await AppTools.installed(on: phone)
+        if let existing = before.first(where: { $0.bundleID == package.bundleID && $0.isReady }),
+           matches(existing, package: package) {
+            return "\(package.name) \(package.version) уже установлен на \(phone.title)."
+        }
+        try await AppTools.install(package, on: phone)
+        onVerify()
+        for attempt in 0..<4 {
+            if attempt > 0 { try await Task.sleep(for: .seconds(2)) }
+            if let apps = try? await AppTools.installed(on: phone),
+               apps.contains(where: { $0.bundleID == package.bundleID && $0.isReady && matches($0, package: package) }) {
+                return "\(package.name) \(package.version) установлен на \(phone.title)."
+            }
+        }
+        throw RestoreError("Телефон принял IPA, но установленная версия пока не появилась в списке iOS.")
     }
 
     func revealPackage() {
@@ -272,6 +368,20 @@ final class RestoreModel: ObservableObject {
         guard let current, current == account else {
             setAccount(current)
             throw RestoreError("Аккаунт Apple сменился или вышел из сессии. Повтори действие после входа.")
+        }
+    }
+
+    private func ensureScanAccount() async throws {
+        while stage != nil || isQueueActive || isManagingAccount {
+            try await Task.sleep(for: .milliseconds(200))
+        }
+        let revision = accountRevision
+        let current = try await AppTools.account()
+        try Task.checkCancellation()
+        guard revision == accountRevision, !isManagingAccount else { return }
+        guard let current, current == account else {
+            setAccount(current)
+            throw RestoreError("Аккаунт Apple сменился или вышел из сессии. Повтори проверку после входа.")
         }
     }
 

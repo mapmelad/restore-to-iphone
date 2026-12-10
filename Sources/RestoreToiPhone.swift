@@ -28,6 +28,9 @@ private struct RestoreView: View {
     @State private var source = Source.catalog
     @State private var expandedGroups: [String: Bool] = [:]
     @State private var categoryFilter: CatalogCategory?
+    @State private var showsLogin = false
+    @State private var showsQueue = false
+    @State private var confirmsSignOut = false
     @FocusState private var addressFocused: Bool
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -37,7 +40,7 @@ private struct RestoreView: View {
         colorScheme == .dark ? Color(red: 0.43, green: 0.85, blue: 0.75)
                              : Color(red: 0.02, green: 0.41, blue: 0.35)
     }
-    private var isBusy: Bool { model.stage != nil }
+    private var isBusy: Bool { model.stage != nil || model.isManagingAccount }
     private var cardFill: Color {
         colorScheme == .dark ? .white.opacity(0.048) : .white.opacity(0.72)
     }
@@ -51,7 +54,11 @@ private struct RestoreView: View {
             Divider()
             VStack(alignment: .leading, spacing: 16) {
                 header
-                sourceSwitcher
+                HStack {
+                    sourceSwitcher
+                    Spacer(minLength: 4)
+                    if !model.queue.isEmpty { installQueueButton }
+                }
                 sourcePanel
                 if let package = model.package { packagePanel(package) }
                 if let stage = model.stage {
@@ -78,6 +85,14 @@ private struct RestoreView: View {
             }
         }
         .tint(accent)
+        .sheet(isPresented: $showsLogin, onDismiss: model.closeSignIn) {
+            AppleLoginSheet(email: model.account, authenticated: model.finishSignIn)
+        }
+        .confirmationDialog("Выйти из аккаунта Apple?", isPresented: $confirmsSignOut, titleVisibility: .visible) {
+            Button("Выйти", role: .destructive) { Task { await model.signOut() } }
+        } message: {
+            Text("Удалим сохранённые данные входа ipatool из Связки ключей этого Mac. Скачанные IPA останутся в папке приложения.")
+        }
     }
 
     private var sidebar: some View {
@@ -129,11 +144,23 @@ private struct RestoreView: View {
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
             }
-            Button(model.waitingForLogin ? "Проверить вход" : model.account == nil ? "Войти…" : "Сменить аккаунт…") {
-                if model.waitingForLogin { Task { await model.refresh() } } else { model.signIn() }
+            if let error = model.accountError {
+                Text(error)
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            HStack(spacing: 8) {
+                Button(model.account == nil ? "Войти…" : "Сменить…") {
+                    if model.beginSignIn() { showsLogin = true }
+                }
+                .help("Войти в аккаунт Apple")
+                if model.account != nil {
+                    Button("Выйти…") { confirmsSignOut = true }
+                }
             }
             .controlSize(.small)
-            .disabled(isBusy)
+            .disabled(isBusy || model.isQueueActive)
         }
         .padding(12)
         .modifier(Surface(fill: cardFill, border: separator, radius: 13))
@@ -155,7 +182,7 @@ private struct RestoreView: View {
                 .disabled(isBusy)
             }
             if model.phones.isEmpty {
-                Text(model.deviceError ?? "Подключи iPhone кабелем и подтверди доверие к Mac.")
+                Text(model.deviceError ?? "Подключи разблокированный iPhone. Разреши аксессуар на Mac, если появится запрос, и нажми «Доверять» на iPhone.")
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -232,6 +259,80 @@ private struct RestoreView: View {
         .disabled(isBusy)
     }
 
+    private var installQueueButton: some View {
+        let active = model.queue.count { $0.state.isActive }
+        let failed = model.queue.count {
+            if case .failed = $0.state { return true }
+            return false
+        }
+        return Button {
+            showsQueue.toggle()
+        } label: {
+            HStack(spacing: 7) {
+                if active > 0 {
+                    ProgressView().controlSize(.small)
+                } else {
+                    Image(systemName: failed == 0 ? "checkmark.circle" : "exclamationmark.circle")
+                }
+                Text("Установки")
+                Text("\(model.queue.count)")
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .controlSize(.large)
+        .popover(isPresented: $showsQueue, arrowEdge: .bottom) {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    Text("Очередь установки").font(.headline)
+                    Spacer()
+                    if model.queue.contains(where: { !$0.state.isActive }) {
+                        Button("Очистить завершённые") {
+                            model.clearFinishedJobs()
+                            if model.queue.isEmpty { showsQueue = false }
+                        }
+                        .buttonStyle(.link)
+                    }
+                }
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 10) {
+                        ForEach(model.queue) { job in installJobRow(job) }
+                    }
+                    .padding(.trailing, 6)
+                }
+                .frame(idealHeight: min(320, CGFloat(max(1, model.queue.count)) * 65), maxHeight: 320)
+            }
+            .padding(16)
+            .frame(width: 415)
+        }
+    }
+
+    private func installJobRow(_ job: InstallJob) -> some View {
+        HStack(alignment: .top, spacing: 11) {
+            CatalogArtwork(app: job.app, size: 31)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(job.package?.name ?? job.app.name).fontWeight(.semibold)
+                Text("\(job.phone.title) · \(job.state.label)").foregroundStyle(.secondary)
+                if case .failed(let reason) = job.state {
+                    Text(reason).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .font(.system(size: 12))
+            Spacer(minLength: 4)
+            switch job.state {
+            case .queued:
+                Button("Убрать") { model.removeQueued(job) }
+                    .help("Убрать заявку из очереди")
+            case .failed:
+                Button("Повторить") { model.retry(job) }.disabled(isBusy)
+            case .downloading, .installing:
+                ProgressView().controlSize(.small)
+            case .installed:
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(.green).accessibilityHidden(true)
+            }
+        }
+    }
+
     private var header: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Вернуть на iPhone")
@@ -294,6 +395,13 @@ private struct RestoreView: View {
                 Button("Скачать IPA", systemImage: "arrow.down") { Task { await model.download() } }
                     .buttonStyle(PrimaryActionStyle(accent: accent))
                     .disabled(!model.canDownload)
+                if let id = model.appID, let phone = model.selectedPhone, model.account != nil {
+                    let app = Catalog.apps.first { $0.id == id } ?? CatalogApp(id: id, name: "App Store ID \(id)")
+                    Button("Скачать и установить", systemImage: "iphone") { model.enqueue(app) }
+                        .help("Добавить установку на \(phone.title) в очередь")
+                        .disabled(isBusy || model.queueItem(for: app)?.state.isActive == true
+                                  || model.queueItem(for: app)?.state == .installed)
+                }
                 if model.account == nil {
                     Text("Сначала войди в аккаунт слева.")
                         .font(.system(size: 12))
@@ -376,7 +484,7 @@ private struct RestoreView: View {
         .onChange(of: categoryFilter) { expandedGroups.removeAll() }
         .onChange(of: model.catalogFilter) { expandedGroups.removeAll() }
         .task(id: [model.account ?? "", model.catalogFilter.rawValue,
-                   model.catalogFilter == .all ? model.query : ""]) {
+                   model.catalogFilter == .all ? model.query : "", String(model.isManagingAccount)]) {
             await model.checkCatalog()
         }
     }
@@ -485,6 +593,8 @@ private struct RestoreView: View {
 
     private func catalogRow(_ app: CatalogApp, title: String? = nil, nested: Bool = false) -> some View {
         let availability = model.availability[app.id]
+        let job = model.queueItem(for: app)
+        let phone = model.selectedPhone
         return HStack(spacing: 12) {
             CatalogArtwork(app: app, size: nested ? 36 : 44)
             VStack(alignment: .leading, spacing: 4) {
@@ -493,7 +603,11 @@ private struct RestoreView: View {
                 if let name = app.homeScreenName ?? (title != nil && title != app.name ? app.name : nil) {
                     Text(name).font(.system(size: 11)).foregroundStyle(.secondary)
                 }
-                if let package = model.package, package.storeID == app.id {
+                if let job {
+                    Text(job.state.label)
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(job.state == .installed ? Color.green : .secondary)
+                } else if let package = model.package, package.storeID == app.id {
                     Text("Версия \(package.version)").font(.system(size: 11)).foregroundStyle(.secondary)
                 } else if let availability {
                     availabilityLabel(availability)
@@ -512,20 +626,30 @@ private struct RestoreView: View {
                 .foregroundStyle(.secondary)
                 .help("Проверить доступ к выпуску в Apple")
                 .accessibilityLabel("Проверить \(app.name)")
-                .disabled(model.account == nil || model.isScanningCatalog || isBusy)
+                .disabled(model.account == nil || model.isScanningCatalog || model.isQueueActive || isBusy)
             }
             Button {
-                Task { await model.download(app) }
+                if phone != nil {
+                    model.enqueue(app)
+                } else {
+                    Task { await model.download(app) }
+                }
             } label: {
-                Image(systemName: "arrow.down.to.line")
-                    .font(.system(size: 13, weight: .semibold))
-                    .frame(width: 27)
+                if phone != nil {
+                    Label("Установить", systemImage: "iphone")
+                } else {
+                    Image(systemName: "arrow.down.to.line")
+                        .font(.system(size: 13, weight: .semibold))
+                        .frame(width: 27)
+                }
             }
             .buttonStyle(.bordered)
             .controlSize(.small)
-            .help("Скачать оригинальный IPA")
-            .accessibilityLabel("Скачать IPA для \(app.name)")
-            .disabled(model.account == nil || isBusy || availability == .checking)
+            .help(phone.map { "Скачать IPA и установить на \($0.title)" } ?? "Скачать оригинальный IPA")
+            .accessibilityLabel(phone == nil ? "Скачать IPA для \(app.name)" : "Добавить \(app.name) в очередь установки")
+            .disabled(model.account == nil || isBusy || job?.state.isActive == true
+                      || job?.state == .installed
+                      || (phone == nil && (availability == .checking || model.isQueueActive)))
         }
         .padding(.horizontal, 4)
         .padding(.vertical, nested ? 6 : 9)

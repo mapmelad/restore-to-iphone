@@ -93,6 +93,13 @@ enum AppTools {
 
     static func account() async throws -> String? {
         let result = try await store(["auth", "info"], timeout: 15)
+        if result.status != 0 {
+            let diagnostic = String(decoding: result.data, as: UTF8.self).lowercased()
+            if ["user interaction is not allowed", "authorization denied", "permission denied",
+                "keychain passphrase is required", "user canceled"].contains(where: diagnostic.contains) {
+                throw RestoreError("ipatool не получил доступ к Связке ключей. Разблокируй её и подтверди системный запрос.")
+            }
+        }
         return decode(StoreAccount.self, from: result.data)?.email.flatMap { $0.isEmpty ? nil : $0 }
     }
 
@@ -176,22 +183,14 @@ enum AppTools {
         }
     }
 
-    @MainActor static func openLogin() throws {
-        let storeTool = try tool("ipatool")
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("RestoreToiPhone-\(UUID().uuidString)")
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
-                                                attributes: [.posixPermissions: 0o700])
-        let script = directory.appendingPathComponent("Войти в Apple Account.command")
-        let quotedPath = "'" + storeTool.path.replacingOccurrences(of: "'", with: "'\\''") + "'"
-        let contents = """
-        #!/bin/sh
-        trap 'rm -f -- "$0"; rmdir -- "$(dirname -- "$0")" 2>/dev/null || true' EXIT
-        \(quotedPath) auth login
-        """
-        try contents.write(to: script, atomically: true, encoding: .utf8)
-        try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: script.path)
-        guard NSWorkspace.shared.open(script) else {
-            throw RestoreError("Не удалось открыть Терминал для входа в аккаунт.")
+    static func loginExecutable() throws -> URL {
+        try tool("ipatool")
+    }
+
+    static func signOut() async throws {
+        let result = try await store(["auth", "revoke"], timeout: 20)
+        guard result.status == 0 else {
+            throw RestoreError("Не удалось удалить данные входа. Проверь доступ ipatool к Связке ключей macOS.")
         }
     }
 
@@ -272,7 +271,7 @@ enum AppTools {
 
     private static func storeError(_ result: CommandResult, fallback: String) -> RestoreError {
         switch storeFailure(result) {
-        case .account: RestoreError("Сессия Apple устарела. Нажми «Войти», затем повтори запрос.")
+        case .account: RestoreError("Сессия Apple устарела. Открой вход в аккаунт Apple, затем повтори запрос.")
         case .license: RestoreError("Apple не нашла покупку для этого аккаунта. Проверь, с какого аккаунта ты скачивал приложение.")
         case .unavailable: RestoreError("Apple не предоставила эту версию для текущего аккаунта.")
         case .rateLimit: RestoreError("Apple временно ограничила частоту запросов. Попробуй позже.")
