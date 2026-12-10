@@ -34,6 +34,7 @@ final class RestoreModel: ObservableObject {
     @Published private(set) var deviceError: String?
     @Published private(set) var availability: [Int64: CatalogAvailability] = [:]
     @Published private(set) var catalogScan = CatalogScan.idle
+    @Published private(set) var checkingGroupID: String?
     @Published var catalogFilter = CatalogFilter.all
     @Published var selectedPhoneID: String?
     @Published var query = ""
@@ -63,6 +64,17 @@ final class RestoreModel: ObservableObject {
     }
     var unconfirmedCatalogCount: Int {
         Catalog.apps.count { availability[$0.id] == .unknown }
+    }
+    var canCheckAvailability: Bool {
+        account != nil && stage == nil && !isManagingAccount && !isQueueActive
+            && !isScanningCatalog && checkingGroupID == nil
+    }
+
+    func hasAvailabilityResult(for app: CatalogApp) -> Bool {
+        switch availability[app.id] {
+        case .available, .noLicense, .unavailable: true
+        case .checking, .unknown, nil: false
+        }
     }
 
     func visibleApps(in group: CatalogGroup) -> [CatalogApp] {
@@ -124,6 +136,7 @@ final class RestoreModel: ObservableObject {
         scanTask?.cancel()
         scanTask = nil
         catalogScan = .idle
+        checkingGroupID = nil
         availability = [:]
         package = nil
         packageAccount = nil
@@ -172,31 +185,57 @@ final class RestoreModel: ObservableObject {
         do { try await Task.sleep(for: .milliseconds(350)) }
         catch { return }
         for app in Catalog.results(query: original).prefix(2) {
-            guard !Task.isCancelled, !isScanningCatalog, query == original, self.account == account else { return }
+            guard !Task.isCancelled, canCheckAvailability, query == original, self.account == account else { return }
             await check(app)
+        }
+    }
+
+    func checkGroup(_ group: CatalogGroup) async {
+        guard canCheckAvailability else { return }
+        let revision = accountRevision
+        checkingGroupID = group.id
+        defer {
+            if revision == accountRevision { checkingGroupID = nil }
+        }
+
+        for app in group.apps.sorted(by: CatalogApp.newestFirst) {
+            while revision == accountRevision,
+                  stage != nil || isQueueActive || isManagingAccount || availability[app.id] == .checking {
+                do { try await Task.sleep(for: .milliseconds(200)) }
+                catch { return }
+            }
+            guard revision == accountRevision, !Task.isCancelled else { return }
+            if !hasAvailabilityResult(for: app) { await check(app, retry: true) }
         }
     }
 
     func scanCatalog(restart: Bool = false) {
         guard account != nil, scanTask == nil, stage == nil, !isManagingAccount else { return }
         if case .complete = catalogScan, !restart { return }
+        let remaining = Catalog.scanOrder.filter { !hasAvailabilityResult(for: $0) }
+        guard !remaining.isEmpty else {
+            catalogScan = .complete
+            return
+        }
         let revision = accountRevision
-        catalogScan = .running(0)
+        let alreadyChecked = Catalog.scanOrder.count - remaining.count
+        catalogScan = .running(alreadyChecked)
         scanTask = Task {
             defer {
                 if revision == accountRevision { scanTask = nil }
             }
             do {
                 try await ensureScanAccount()
-                for (index, app) in Catalog.scanOrder.enumerated() {
-                    while stage != nil || isQueueActive || isManagingAccount || availability[app.id] == .checking {
+                for (index, app) in remaining.enumerated() {
+                    while stage != nil || isQueueActive || isManagingAccount
+                            || checkingGroupID != nil || availability[app.id] == .checking {
                         try await Task.sleep(for: .milliseconds(200))
                     }
                     try Task.checkCancellation()
                     guard revision == accountRevision else { return }
-                    await check(app, retry: true)
+                    if !hasAvailabilityResult(for: app) { await check(app, retry: true) }
                     guard revision == accountRevision, !Task.isCancelled else { return }
-                    catalogScan = .running(index + 1)
+                    catalogScan = .running(alreadyChecked + index + 1)
                 }
                 try await ensureScanAccount()
                 guard revision == accountRevision, !Task.isCancelled else { return }

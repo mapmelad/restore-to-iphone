@@ -531,11 +531,13 @@ private struct RestoreView: View {
                     Text(reason)
                 }
                 Spacer(minLength: 4)
-                Button(model.isScanningCatalog ? "Проверяю…" : "Проверить заново", systemImage: "arrow.clockwise") {
-                    model.scanCatalog(restart: true)
+                if !model.isScanningCatalog, Catalog.apps.contains(where: { !model.hasAvailabilityResult(for: $0) }) {
+                    Button("Проверить оставшиеся", systemImage: "arrow.clockwise") {
+                        model.scanCatalog(restart: true)
+                    }
+                    .controlSize(.small)
+                    .disabled(isBusy)
                 }
-                .controlSize(.small)
-                .disabled(model.isScanningCatalog || isBusy)
             }
             .font(.system(size: 12))
             .foregroundStyle(.secondary)
@@ -558,29 +560,36 @@ private struct RestoreView: View {
     private func catalogGroup(_ group: CatalogGroup, showing apps: [CatalogApp]) -> some View {
         let expanded = expandedGroups[group.id] ?? (model.catalogFilter == .available || !model.query.isEmpty)
         return VStack(alignment: .leading, spacing: 0) {
-            Button {
-                expandedGroups[group.id] = !expanded
-            } label: {
-                HStack(spacing: 12) {
-                    CatalogArtwork(app: group.apps[0], size: 44, artworkID: group.artworkID)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(group.title).font(.system(size: 15, weight: .semibold))
-                        Text(apps.count == group.apps.count
-                             ? "Выпусков \(apps.count)" : "\(apps.count) из \(group.apps.count) выпусков")
-                            .font(.system(size: 12)).foregroundStyle(.secondary)
+            HStack(spacing: 12) {
+                Button {
+                    expandedGroups[group.id] = !expanded
+                } label: {
+                    HStack(spacing: 12) {
+                        CatalogArtwork(app: group.apps[0], size: 44, artworkID: group.artworkID)
+                            .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(group.title).font(.system(size: 15, weight: .semibold))
+                            Text(apps.count == group.apps.count
+                                 ? "Выпусков \(apps.count)" : "\(apps.count) из \(group.apps.count) выпусков")
+                                .font(.system(size: 12)).foregroundStyle(.secondary)
+                        }
+                        Spacer(minLength: 4)
+                        Image(systemName: expanded ? "chevron.down" : "chevron.right")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(.secondary)
                     }
-                    Spacer()
-                    Image(systemName: expanded ? "chevron.down" : "chevron.right")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(.secondary)
-                        .padding(.trailing, 12)
+                    .contentShape(Rectangle())
                 }
-                .padding(.vertical, 9)
-                .padding(.horizontal, 4)
-                .contentShape(Rectangle())
+                .buttonStyle(.plain)
+                .accessibilityValue(expanded ? "Развёрнуто" : "Свёрнуто")
+                if model.catalogFilter == .all {
+                    groupAvailability(group)
+                        .padding(.leading, 6)
+                }
             }
-            .buttonStyle(.plain)
-            .accessibilityValue(expanded ? "Развёрнуто" : "Свёрнуто")
+            .padding(.vertical, 9)
+            .padding(.leading, 4)
+            .padding(.trailing, 12)
             if expanded {
                 VStack(spacing: 0) {
                     ForEach(apps.sorted(by: CatalogApp.newestFirst)) { app in
@@ -590,6 +599,27 @@ private struct RestoreView: View {
                 .padding(.leading, 20)
                 .padding(.bottom, 6)
             }
+        }
+    }
+
+    @ViewBuilder private func groupAvailability(_ group: CatalogGroup) -> some View {
+        if model.checkingGroupID == group.id {
+            availabilityLabel(.checking)
+        } else if group.apps.allSatisfy({ model.hasAvailabilityResult(for: $0) }) {
+            let availableCount = group.apps.count { model.availability[$0.id] == .available }
+            Text("Доступно \(availableCount) из \(group.apps.count)")
+                .font(.system(size: 11))
+                .foregroundStyle(.secondary)
+        } else {
+            Button("Проверить все", systemImage: "checkmark.shield") {
+                expandedGroups[group.id] = true
+                Task { await model.checkGroup(group) }
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.small)
+            .help("Проверить доступность всех выпусков группы")
+            .accessibilityLabel("Проверить все выпуски \(group.title)")
+            .disabled(!model.canCheckAvailability)
         }
     }
 
@@ -621,7 +651,7 @@ private struct RestoreView: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            catalogAvailability(app, status: availability)
+            catalogAvailability(app, status: availability, allowsCheck: !nested)
             Button {
                 if phone != nil {
                     model.enqueue(app)
@@ -649,12 +679,14 @@ private struct RestoreView: View {
         .padding(.vertical, nested ? 6 : 9)
     }
 
-    private func catalogAvailability(_ app: CatalogApp, status: CatalogAvailability?) -> some View {
+    private func catalogAvailability(_ app: CatalogApp, status: CatalogAvailability?, allowsCheck: Bool) -> some View {
         HStack(spacing: 5) {
             if let status {
                 availabilityLabel(status)
+            } else if !allowsCheck {
+                Text("Не проверено").font(.system(size: 11)).foregroundStyle(.secondary)
             }
-            if status == nil || status == .unknown {
+            if allowsCheck, status == nil || status == .unknown {
                 Button {
                     Task { await model.check(app, retry: true) }
                 } label: {
@@ -668,7 +700,7 @@ private struct RestoreView: View {
                 .controlSize(.small)
                 .help(model.account == nil ? "Войди в аккаунт Apple, чтобы проверить выпуск" : "Проверить, выдаёт ли Apple этот выпуск твоему аккаунту")
                 .accessibilityLabel(status == .unknown ? "Повторить проверку \(app.name)" : "Проверить доступность \(app.name)")
-                .disabled(model.account == nil || model.isScanningCatalog || model.isQueueActive || isBusy)
+                .disabled(!model.canCheckAvailability)
             }
         }
         .fixedSize(horizontal: true, vertical: false)
