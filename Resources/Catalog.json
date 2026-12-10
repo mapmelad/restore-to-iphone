@@ -24,7 +24,11 @@
         "aliases": [
           "Вкусняшка"
         ],
-        "artworkID": -564177498
+        "artworkID": -564177498,
+        "release": {
+          "date": "2026-12-01",
+          "source": "https://meduza.io/news/2026/12/01/prilozhenie-vk-vernulos-v-app-store-pod-vidom-sotsseti-dlya-vladeltsev-sobak-teper-ono-nazyvaetsya-vkusnyashka-gulyaem-vmeste"
+        }
       }
     ],
     "artworkID": -564177498
@@ -43,7 +47,11 @@
           "Макс",
           "МАХ",
           "Мессенджер MAX"
-        ]
+        ],
+        "release": {
+          "date": "2025-03",
+          "source": "https://corp.vkcdn.ru/media/files/edinyij-godovoj-otchet-vk-2025-1.pdf#page=23"
+        }
       }
     ],
     "artworkID": -6739530834
@@ -59,7 +67,11 @@
       {
         "id": 492224193,
         "name": "СберБанк Онлайн",
-        "artworkID": -492224193
+        "artworkID": -492224193,
+        "release": {
+          "date": "2012",
+          "source": "https://vernuli.app/apps/sber"
+        }
       },
       {
         "id": 1631810724,
@@ -67,17 +79,29 @@
         "aliases": [
           "SBOL"
         ],
-        "artworkID": -492224193
+        "artworkID": -492224193,
+        "release": {
+          "date": "2022",
+          "source": "https://rebound.so/guides/sber"
+        }
       },
       {
         "id": 6473541769,
         "name": "Учёт Онлайн",
-        "artworkID": -492224193
+        "artworkID": -492224193,
+        "release": {
+          "date": "2024-01-31",
+          "source": "https://www.sberbank.ru/ru/sberpress/vazhnoe/article?blockID=8a5ea25e-318c-4d17-a60d-e806c4b0bc07&lang=ru&newsID=37210b5a-bcb6-4594-bd45-866b5834fe43&regionID=74&type=NEWS"
+        }
       },
       {
         "id": 6478108541,
         "name": "Умный Онлайн",
-        "artworkID": -492224193
+        "artworkID": -492224193,
+        "release": {
+          "date": "2024-06",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6499320220,
@@ -85,27 +109,47 @@
         "aliases": [
           "Бюджет Онлайн"
         ],
-        "artworkID": -492224193
+        "artworkID": -492224193,
+        "release": {
+          "date": "2024",
+          "source": "https://rebound.so/guides/sber"
+        }
       },
       {
         "id": 6636482626,
         "name": "Бюджет Онлайн",
-        "artworkID": -492224193
+        "artworkID": -492224193,
+        "release": {
+          "date": "2024-10-22",
+          "source": "https://habr.com/ru/news/852410/"
+        }
       },
       {
         "id": 6742457200,
         "name": "Активы Онлайн",
-        "artworkID": -492224193
+        "artworkID": -492224193,
+        "release": {
+          "date": "2025-08-25",
+          "source": "https://www.m24.ru/news/25082025/824794"
+        }
       },
       {
         "id": 6749261529,
         "name": "Финансы Онлайн",
-        "artworkID": -492224193
+        "artworkID": -492224193,
+        "release": {
+          "date": "2025-12-08",
+          "source": "https://www.sberbank.ru/ru/sberpress/vazhnoe/article?blockID=8a5ea25e-318c-4d17-a60d-e806c4b0bc07&lang=ru&newsID=f1642ec9-ba9a-4f8b-9cbc-a3582afaaba2&regionID=26&type=NEWS"
+        }
       },
       {
         "id": 6769745089,
         "name": "Семейный Онлайн",
-        "artworkID": -492224193
+        "artworkID": -492224193,
+        "release": {
+          "date": "2026-06-23",
+          "source": "https://rb.ru/news/prilozheniya-sbera-i-t-banka-poyavilis-v-app-store-23-iyunya-i-byli-udaleny-v-tot-zhe-den/"
+        }
       }
     ],
     "artworkID": -492224193
@@ -128,7 +172,11 @@
         "name": "Аукцион Au.ru",
         "aliases": [
           "Ау"
-        ]
+        ],
+        "release": {
+          "date": "2026-03",
+          "source": "https://rebound.so/guides/avito"
+        }
       },
       {
         "id": 6786287240,
@@ -137,12 +185,20 @@
         "aliases": [
           "Anero: ваш онлайн-помощник",
           "Анеро"
-        ]
+        ],
+        "release": {
+          "date": "2026-07",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6769063290,
         "name": "PatrolKit",
-        "artworkID": 1467701468
+        "artworkID": 1467701468,
+        "release": {
+          "date": "2026-10",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       }
     ],
     "artworkID": -417281773
@@ -178,16 +234,28 @@
       {
         "id": 6451046063,
         "name": "DocStorage",
-        "artworkID": -455652438
+        "artworkID": -455652438,
+        "release": {
+          "date": "2023-10-19",
+          "source": "https://secrets.tbank.ru/novosti/prilozheniye-tinkoff-snova-mozhno-skachat/"
+        }
       },
       {
         "id": 6475807912,
-        "name": "Т-Помощь"
+        "name": "Т-Помощь",
+        "release": {
+          "date": "2024-04",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6476151601,
         "name": "Т-Старт",
-        "artworkID": 6475807912
+        "artworkID": 6475807912,
+        "release": {
+          "date": "2024-05",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6743628763,
@@ -197,12 +265,20 @@
           "T-Case",
           "Т-Кейс"
         ],
-        "artworkID": 6475807912
+        "artworkID": 6475807912,
+        "release": {
+          "date": "2025-04-18",
+          "source": "https://rebound.so/guides/t-bank"
+        }
       },
       {
         "id": 6747030510,
         "name": "Flavor InVault",
-        "artworkID": 6475807912
+        "artworkID": 6475807912,
+        "release": {
+          "date": "2025-08",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6748913132,
@@ -212,28 +288,48 @@
           "T-Catch",
           "Т-Кэтч"
         ],
-        "artworkID": 6475807912
+        "artworkID": 6475807912,
+        "release": {
+          "date": "2025-09-15",
+          "source": "https://cybersport.metaratings.ru/news/t-bank-vernul-svoyo-prilozhenie-v-app-store-524022/"
+        }
       },
       {
         "id": 6751124587,
         "name": "VibroGym App",
-        "artworkID": 6475807912
+        "artworkID": 6475807912,
+        "release": {
+          "date": "2025-10-01",
+          "source": "https://www.iphones.ru/iNotes/prilozhenie-t-banka-tinkoff-vernulos-v-app-store-teper-nazyvaetsya-vibrogym-app"
+        }
       },
       {
         "id": 6751416092,
         "name": "U Wheels",
-        "artworkID": -455652438
+        "artworkID": -455652438,
+        "release": {
+          "date": "2025-09-17",
+          "source": "https://www.iphones.ru/iNotes/novyy-den-novoe-prilozhenie-t-banka-kachaem-u-wheels-poka-ne-udalili"
+        }
       },
       {
         "id": 6751548294,
         "name": "Clanstrix",
-        "artworkID": 6475807912
+        "artworkID": 6475807912,
+        "release": {
+          "date": "2025-09-16",
+          "source": "https://www.iphones.ru/iNotes/vyshlo-novoe-prilozhenie-t-banka-tinkoff-v-app-store-nazyvaetsya-clanstrix"
+        }
       },
       {
         "id": 6753805477,
         "name": "The Birds Voices",
         "homeScreenName": "TBirds",
-        "artworkID": 6475807912
+        "artworkID": 6475807912,
+        "release": {
+          "date": "2025-12",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6755148640,
@@ -241,12 +337,20 @@
         "aliases": [
           "Crafts"
         ],
-        "artworkID": -455652438
+        "artworkID": -455652438,
+        "release": {
+          "date": "2026-01",
+          "source": "https://appleinsider.ru/tips-tricks/vyletaet-t-bank-na-iphone-pochemu-i-kak-ispravit.html"
+        }
       },
       {
         "id": 6755186305,
         "name": "GlossFlow",
-        "artworkID": -455652438
+        "artworkID": -455652438,
+        "release": {
+          "date": "2026-02",
+          "source": "https://appleinsider.ru/tips-tricks/vyletaet-t-bank-na-iphone-pochemu-i-kak-ispravit.html"
+        }
       },
       {
         "id": 6760469916,
@@ -254,17 +358,29 @@
         "aliases": [
           "Drive Transit App"
         ],
-        "artworkID": 6475807912
+        "artworkID": 6475807912,
+        "release": {
+          "date": "2026-04",
+          "source": "https://rebound.so/guides/t-bank"
+        }
       },
       {
         "id": 6774629936,
         "name": "Toastmas",
-        "artworkID": 6475807912
+        "artworkID": 6475807912,
+        "release": {
+          "date": "2026-06-23",
+          "source": "https://rb.ru/news/prilozheniya-sbera-i-t-banka-poyavilis-v-app-store-23-iyunya-i-byli-udaleny-v-tot-zhe-den/"
+        }
       },
       {
         "id": 6778332772,
         "name": "Air Pilot Log",
-        "artworkID": 6475807912
+        "artworkID": 6475807912,
+        "release": {
+          "date": "2026-08",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6785551921,
@@ -273,7 +389,11 @@
           "8PRO",
           "8 PRO"
         ],
-        "artworkID": 6475807912
+        "artworkID": 6475807912,
+        "release": {
+          "date": "2026-08",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6756064549,
@@ -281,12 +401,20 @@
         "aliases": [
           "CraftT"
         ],
-        "artworkID": 6475807912
+        "artworkID": 6475807912,
+        "release": {
+          "date": "2026-09-16",
+          "source": "https://frankmedia.ru/306740"
+        }
       },
       {
         "id": 6755181069,
         "name": "Spotluma",
-        "artworkID": 6475807912
+        "artworkID": 6475807912,
+        "release": {
+          "date": "2026-09-25",
+          "source": "https://frankmedia.ru/306740"
+        }
       }
     ],
     "artworkID": 6475807912
@@ -325,7 +453,11 @@
       {
         "id": 6805045741,
         "name": "Аудиотропа",
-        "artworkID": -1054372220
+        "artworkID": -1054372220,
+        "release": {
+          "date": "2026-08",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       }
     ],
     "artworkID": -1054372220
@@ -372,7 +504,11 @@
       {
         "id": 353127685,
         "name": "Альфа-Банк",
-        "artworkID": -353127685
+        "artworkID": -353127685,
+        "release": {
+          "date": "2010",
+          "source": "https://alfabank.st/media/about/annual_report/archive/2010/annual_report_2010.pdf#page=48"
+        }
       },
       {
         "id": 6739035108,
@@ -380,7 +516,11 @@
         "aliases": [
           "Делим вместе"
         ],
-        "artworkID": -353127685
+        "artworkID": -353127685,
+        "release": {
+          "date": "2025",
+          "source": "https://rebound.so/guides/alfa-bank"
+        }
       },
       {
         "id": 6746730236,
@@ -389,27 +529,47 @@
           "Ключ",
           "А-Ключ"
         ],
-        "artworkID": -353127685
+        "artworkID": -353127685,
+        "release": {
+          "date": "2026-02",
+          "source": "https://rebound.so/guides/alfa-bank"
+        }
       },
       {
         "id": 6755510943,
         "name": "А-Интерьер",
-        "artworkID": -353127685
+        "artworkID": -353127685,
+        "release": {
+          "date": "2026-01",
+          "source": "https://rebound.so/guides/alfa-bank"
+        }
       },
       {
         "id": 6755534634,
         "name": "Альфото",
-        "artworkID": -353127685
+        "artworkID": -353127685,
+        "release": {
+          "date": "2025-12",
+          "source": "https://rebound.so/guides/alfa-bank"
+        }
       },
       {
         "id": 6764576497,
         "name": "Холдер",
-        "artworkID": -353127685
+        "artworkID": -353127685,
+        "release": {
+          "date": "2026-05",
+          "source": "https://rebound.so/guides/alfa-bank"
+        }
       },
       {
         "id": 1633409806,
         "name": "Деньги пришли",
-        "artworkID": -353127685
+        "artworkID": -353127685,
+        "release": {
+          "date": "2022",
+          "source": "https://rebound.so/guides/alfa-bank"
+        }
       },
       {
         "id": 6444695749,
@@ -419,12 +579,20 @@
       {
         "id": 6449499210,
         "name": "Деньги в порядке",
-        "artworkID": -353127685
+        "artworkID": -353127685,
+        "release": {
+          "date": "2023-07",
+          "source": "https://rebound.so/guides/alfa-bank"
+        }
       },
       {
         "id": 6462336276,
         "name": "Деньги есть",
-        "artworkID": -353127685
+        "artworkID": -353127685,
+        "release": {
+          "date": "2023-10",
+          "source": "https://rebound.so/guides/alfa-bank"
+        }
       }
     ],
     "artworkID": -353127685
@@ -544,7 +712,11 @@
       {
         "id": 6749962031,
         "name": "Сириус",
-        "artworkID": -472951966
+        "artworkID": -472951966,
+        "release": {
+          "date": "2026-06",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       }
     ],
     "artworkID": -472951966
@@ -637,12 +809,20 @@
       {
         "id": 6793069530,
         "name": "Синоптик+",
-        "artworkID": -1208055056
+        "artworkID": -1208055056,
+        "release": {
+          "date": "2026-08",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6803087901,
         "name": "SCB Notes",
-        "artworkID": -1208055056
+        "artworkID": -1208055056,
+        "release": {
+          "date": "2026-09",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       }
     ],
     "artworkID": -1208055056
@@ -673,12 +853,20 @@
       {
         "id": 6740397100,
         "name": "Учёт надоя",
-        "artworkID": -1117817509
+        "artworkID": -1117817509,
+        "release": {
+          "date": "2025-03",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6741426629,
         "name": "ПРОкурочка",
-        "artworkID": -1117817509
+        "artworkID": -1117817509,
+        "release": {
+          "date": "2025-05",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6754039506,
@@ -792,7 +980,11 @@
       {
         "id": 6789069556,
         "name": "SpeakaBoo",
-        "artworkID": -1407713839
+        "artworkID": -1407713839,
+        "release": {
+          "date": "2026-09",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       }
     ],
     "artworkID": -1407713839
@@ -871,7 +1063,11 @@
       {
         "id": 6739004924,
         "name": "CashHunter",
-        "artworkID": -1406492297
+        "artworkID": -1406492297,
+        "release": {
+          "date": "2025-10",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6742747677,
@@ -985,32 +1181,56 @@
       {
         "id": 1641287030,
         "name": "Поддержка Бизнеса",
-        "artworkID": -899985834
+        "artworkID": -899985834,
+        "release": {
+          "date": "2022",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6497877442,
         "name": "Бизнес-трекер",
-        "artworkID": -899985834
+        "artworkID": -899985834,
+        "release": {
+          "date": "2024",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6739614208,
         "name": "Бизнес-паспорт",
-        "artworkID": -899985834
+        "artworkID": -899985834,
+        "release": {
+          "date": "2025",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6744931917,
         "name": "Бизнес-поток",
-        "artworkID": -899985834
+        "artworkID": -899985834,
+        "release": {
+          "date": "2025-06",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6755140000,
         "name": "Firma",
-        "artworkID": -899985834
+        "artworkID": -899985834,
+        "release": {
+          "date": "2025-11",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6762198617,
         "name": "AI dente",
-        "artworkID": -899985834
+        "artworkID": -899985834,
+        "release": {
+          "date": "2026-06",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       }
     ],
     "artworkID": -899985834
@@ -1027,7 +1247,11 @@
       {
         "id": 6446631659,
         "name": "СуперМаркет",
-        "artworkID": -1166642457
+        "artworkID": -1166642457,
+        "release": {
+          "date": "2023-12",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6505025679,
@@ -1141,7 +1365,11 @@
       {
         "id": 6473534105,
         "name": "Календарь Инвестора",
-        "artworkID": -1183786286
+        "artworkID": -1183786286,
+        "release": {
+          "date": "2024-02",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6503053483,
@@ -1161,22 +1389,38 @@
       {
         "id": 6744675945,
         "name": "Шах и мат",
-        "artworkID": -1183786286
+        "artworkID": -1183786286,
+        "release": {
+          "date": "2025-04",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6744684419,
         "name": "Office-Capital",
-        "artworkID": -1183786286
+        "artworkID": -1183786286,
+        "release": {
+          "date": "2025-06",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6755315686,
         "name": "Финансист",
-        "artworkID": -1183786286
+        "artworkID": -1183786286,
+        "release": {
+          "date": "2025-11",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6756877753,
         "name": "Active Lab",
-        "artworkID": -1183786286
+        "artworkID": -1183786286,
+        "release": {
+          "date": "2026-02",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6759036480,
@@ -1191,7 +1435,11 @@
       {
         "id": 6774562548,
         "name": "EatsRate",
-        "artworkID": -1183786286
+        "artworkID": -1183786286,
+        "release": {
+          "date": "2026-06",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6799090729,
@@ -1264,7 +1512,11 @@
       {
         "id": 6773297506,
         "name": "PianoWave",
-        "artworkID": -1334187043
+        "artworkID": -1334187043,
+        "release": {
+          "date": "2026-07",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       }
     ],
     "category": "other",
@@ -1516,27 +1768,47 @@
       {
         "id": 1628119822,
         "name": "Инвстр",
-        "artworkID": -1241911264
+        "artworkID": -1241911264,
+        "release": {
+          "date": "2022-08",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6443989999,
         "name": "Новый Инвестор",
-        "artworkID": -1241911264
+        "artworkID": -1241911264,
+        "release": {
+          "date": "2022",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6479963271,
         "name": "Сфера Инвестиции",
-        "artworkID": -1241911264
+        "artworkID": -1241911264,
+        "release": {
+          "date": "2024",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6741842732,
         "name": "Стратегия",
-        "artworkID": -1241911264
+        "artworkID": -1241911264,
+        "release": {
+          "date": "2025",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6748446597,
         "name": "DriveInvest",
-        "artworkID": -1241911264
+        "artworkID": -1241911264,
+        "release": {
+          "date": "2025-08",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6756063815,
@@ -1546,17 +1818,29 @@
       {
         "id": 6759408046,
         "name": "Состояние",
-        "artworkID": -1241911264
+        "artworkID": -1241911264,
+        "release": {
+          "date": "2026-03",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6770613706,
         "name": "Актив",
-        "artworkID": -1241911264
+        "artworkID": -1241911264,
+        "release": {
+          "date": "2026-06",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6771044537,
         "name": "Сияние",
-        "artworkID": -1241911264
+        "artworkID": -1241911264,
+        "release": {
+          "date": "2026-09",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       }
     ],
     "category": "finance",
@@ -2009,7 +2293,11 @@
       {
         "id": 6763622616,
         "name": "Мобио",
-        "artworkID": -6496866404
+        "artworkID": -6496866404,
+        "release": {
+          "date": "2026-09",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       }
     ],
     "category": "other",
@@ -2435,7 +2723,11 @@
       {
         "id": 1631881739,
         "name": "Орбита",
-        "artworkID": -1364026756
+        "artworkID": -1364026756,
+        "release": {
+          "date": "2022-08",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       },
       {
         "id": 6504093824,
@@ -2465,7 +2757,11 @@
       {
         "id": 6803519628,
         "name": "Kafario",
-        "artworkID": -1364026756
+        "artworkID": -1364026756,
+        "release": {
+          "date": "2026-10",
+          "source": "https://rebound.so/guides/chto-udalili"
+        }
       }
     ],
     "category": "finance",

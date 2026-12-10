@@ -583,7 +583,9 @@ private struct RestoreView: View {
             .accessibilityValue(expanded ? "Развёрнуто" : "Свёрнуто")
             if expanded {
                 VStack(spacing: 0) {
-                    ForEach(apps) { app in catalogRow(app, nested: true) }
+                    ForEach(apps.sorted(by: CatalogApp.newestFirst)) { app in
+                        catalogRow(app, nested: true)
+                    }
                 }
                 .padding(.leading, 20)
                 .padding(.bottom, 6)
@@ -603,16 +605,25 @@ private struct RestoreView: View {
                 if let name = app.homeScreenName ?? (title != nil && title != app.name ? app.name : nil) {
                     Text(name).font(.system(size: 11)).foregroundStyle(.secondary)
                 }
-                if let job {
-                    Text(job.state.label)
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(job.state == .installed ? Color.green : .secondary)
-                } else if let package = model.package, package.storeID == app.id {
-                    Text("Версия \(package.version)").font(.system(size: 11)).foregroundStyle(.secondary)
-                } else if let availability {
-                    availabilityLabel(availability)
-                } else {
-                    Text("Архивный выпуск").font(.system(size: 11)).foregroundStyle(.secondary)
+                HStack(spacing: 8) {
+                    if let release = app.release {
+                        Label(release.label, systemImage: "calendar")
+                            .font(.system(size: 11))
+                            .foregroundStyle(.secondary)
+                            .help("Дата выхода в App Store · \(release.source.host() ?? release.source.absoluteString)")
+                            .accessibilityLabel("Вышло \(release.label)")
+                    }
+                    if let job {
+                        Text(job.state.label)
+                            .font(.system(size: 11, weight: .medium))
+                            .foregroundStyle(job.state == .installed ? Color.green : .secondary)
+                    } else if let package = model.package, package.storeID == app.id {
+                        Text("Версия \(package.version)").font(.system(size: 11)).foregroundStyle(.secondary)
+                    } else if let availability {
+                        availabilityLabel(availability)
+                    } else if app.release == nil {
+                        Text("Архивный выпуск").font(.system(size: 11)).foregroundStyle(.secondary)
+                    }
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

@@ -8,6 +8,32 @@ struct CatalogApp: Decodable, Identifiable {
     var homeScreenName: String? = nil
     var recoveryVersionID: String? = nil
     var artworkID: Int64? = nil
+    var release: CatalogRelease? = nil
+
+    static func newestFirst(_ lhs: Self, _ rhs: Self) -> Bool {
+        (lhs.release?.date ?? "") > (rhs.release?.date ?? "")
+    }
+}
+
+struct CatalogRelease: Decodable {
+    // ISO dates retain the precision supported by the source: year, month, or day.
+    let date: String
+    let source: URL
+
+    var label: String {
+        let parts = date.split(separator: "-").compactMap { Int($0) }
+        guard let year = parts.first, parts.count > 1 else { return date }
+        let calendar = Calendar(identifier: .gregorian)
+        let day = parts.count == 3 ? parts[2] : 1
+        guard let value = calendar.date(from: DateComponents(year: year, month: parts[1], day: day)) else {
+            return date
+        }
+        let style = Date.FormatStyle(locale: Locale(identifier: "ru_RU"))
+        if parts.count == 3 {
+            return value.formatted(style.day().month(.abbreviated).year())
+        }
+        return value.formatted(style.month(.wide).year())
+    }
 }
 
 enum CatalogAvailability {
