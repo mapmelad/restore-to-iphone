@@ -42,6 +42,10 @@ enum CatalogAvailability {
     case noLicense
     case unavailable
     case unknown
+
+    var blocksInstallation: Bool {
+        self == .noLicense || self == .unavailable
+    }
 }
 
 enum CatalogFilter: String, CaseIterable {

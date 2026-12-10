@@ -68,7 +68,12 @@ struct InstalledApp: Decodable {
 
 struct RestoreError: LocalizedError {
     let errorDescription: String?
-    init(_ message: String) { errorDescription = message }
+    let availability: CatalogAvailability?
+
+    init(_ message: String, availability: CatalogAvailability? = nil) {
+        errorDescription = message
+        self.availability = availability
+    }
 }
 
 enum AppTools {
@@ -272,8 +277,11 @@ enum AppTools {
     private static func storeError(_ result: CommandResult, fallback: String) -> RestoreError {
         switch storeFailure(result) {
         case .account: RestoreError("Сессия Apple устарела. Открой вход в аккаунт Apple, затем повтори запрос.")
-        case .license: RestoreError("Apple не нашла покупку для этого аккаунта. Проверь, с какого аккаунта ты скачивал приложение.")
-        case .unavailable: RestoreError("Apple не предоставила эту версию для текущего аккаунта.")
+        case .license:
+            RestoreError("Apple не нашла покупку для этого аккаунта. Проверь, с какого аккаунта ты скачивал приложение.",
+                         availability: .noLicense)
+        case .unavailable:
+            RestoreError("Apple не предоставила эту версию для текущего аккаунта.", availability: .unavailable)
         case .rateLimit: RestoreError("Apple временно ограничила частоту запросов. Попробуй позже.")
         case .other: RestoreError(fallback)
         }

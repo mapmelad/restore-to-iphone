@@ -30,7 +30,7 @@ struct InstallJob: Identifiable {
 
     let id = UUID()
     let app: CatalogApp
-    var phone: Phone?
+    let phone: Phone
     var state = State.queued
     var package: IPA?
 }

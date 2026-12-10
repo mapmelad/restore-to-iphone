@@ -325,7 +325,7 @@ private struct RestoreView: View {
             CatalogArtwork(app: job.app, size: 31)
             VStack(alignment: .leading, spacing: 3) {
                 Text(job.package?.name ?? job.app.name).fontWeight(.semibold)
-                Text(job.phone.map { "\($0.title) · \(job.state.label)" } ?? job.state.label)
+                Text("\(job.phone.title) · \(job.state.label)")
                     .foregroundStyle(.secondary)
                 if case .failed(let reason) = job.state {
                     Text(reason).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
@@ -338,7 +338,9 @@ private struct RestoreView: View {
                 Button("Убрать") { model.removeQueued(job) }
                     .help("Убрать заявку из очереди")
             case .failed:
-                Button("Повторить") { model.retry(job) }.disabled(isBusy)
+                if model.availability[job.app.id]?.blocksInstallation != true {
+                    Button("Повторить") { model.retry(job) }.disabled(isBusy)
+                }
             case .downloading, .installing:
                 ProgressView().controlSize(.small)
             case .installed:
@@ -409,11 +411,11 @@ private struct RestoreView: View {
                 Button("Скачать IPA", systemImage: "arrow.down") { Task { await model.download() } }
                     .buttonStyle(PrimaryActionStyle(accent: accent))
                     .disabled(!model.canDownload)
-                if let id = model.appID, model.account != nil {
+                if let id = model.appID, model.account != nil, model.availability[id]?.blocksInstallation != true {
                     let app = Catalog.apps.first { $0.id == id } ?? CatalogApp(id: id, name: "App Store ID \(id)")
                     Button("Скачать и установить", systemImage: "iphone") { model.enqueue(app) }
                         .help(model.selectedPhone.map { "Добавить установку на \($0.title) в очередь" }
-                              ?? "Скачать IPA сейчас и установить после выбора iPhone")
+                              ?? "Для установки выбери iPhone в боковой панели")
                         .disabled(isBusy || model.queueItem(for: app)?.state.isActive == true
                                   || model.queueItem(for: app)?.state == .installed)
                 }
@@ -657,7 +659,7 @@ private struct RestoreView: View {
                         .help("Дата выхода в App Store · \(release.source.host() ?? release.source.absoluteString)")
                         .accessibilityLabel("Вышло \(release.label)")
                 }
-                if let job {
+                if let job, availability?.blocksInstallation != true {
                     Text(job.state.label)
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(job.state == .installed ? Color.green : .secondary)
@@ -667,12 +669,14 @@ private struct RestoreView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             catalogAvailability(app, status: availability, allowsCheck: !nested)
-            Button(phone == nil ? "В очередь" : "Установить", systemImage: "iphone") { model.enqueue(app) }
-            .buttonStyle(.bordered)
-            .controlSize(.small)
-            .help(phone.map { "Скачать IPA и установить на \($0.title)" } ?? "Скачать IPA сейчас и установить после выбора iPhone")
-            .accessibilityLabel("Добавить \(app.name) в очередь установки")
-            .disabled(model.account == nil || isBusy || job?.state.isActive == true || job?.state == .installed)
+            if availability?.blocksInstallation != true, job?.state != .installed {
+                Button("Установить", systemImage: "iphone") { model.enqueue(app) }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                    .help(phone.map { "Скачать IPA и установить на \($0.title)" } ?? "Для установки выбери iPhone в боковой панели")
+                    .accessibilityLabel("Установить \(app.name)")
+                    .disabled(model.account == nil || isBusy || job?.state.isActive == true)
+            }
         }
         .padding(.horizontal, 4)
         .padding(.vertical, nested ? 6 : 9)
